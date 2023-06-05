@@ -1,5 +1,5 @@
 /*
- * API Cliente
+ * API Llamadas
  * ----
  *
  * OpenAPI spec version: © Gossan Information Technologies SL
@@ -28,10 +28,13 @@ import java.io.IOException;
 /**
  * FormaPagoCODTO
  */
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-02T09:51:06.119Z")
+@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T14:09:51.882Z")
 public class FormaPagoCODTO {
   @SerializedName("bic")
   private String bic = null;
+
+  @SerializedName("bindPagoCobrado")
+  private Boolean bindPagoCobrado = null;
 
   @SerializedName("codBancoN19")
   private Integer codBancoN19 = null;
@@ -124,6 +127,24 @@ public class FormaPagoCODTO {
 
   public void setBic(String bic) {
     this.bic = bic;
+  }
+
+  public FormaPagoCODTO bindPagoCobrado(Boolean bindPagoCobrado) {
+    this.bindPagoCobrado = bindPagoCobrado;
+    return this;
+  }
+
+   /**
+   * Get bindPagoCobrado
+   * @return bindPagoCobrado
+  **/
+  @ApiModelProperty(value = "")
+  public Boolean isBindPagoCobrado() {
+    return bindPagoCobrado;
+  }
+
+  public void setBindPagoCobrado(Boolean bindPagoCobrado) {
+    this.bindPagoCobrado = bindPagoCobrado;
   }
 
   public FormaPagoCODTO codBancoN19(Integer codBancoN19) {
@@ -587,6 +608,7 @@ public class FormaPagoCODTO {
     }
     FormaPagoCODTO formaPagoCODTO = (FormaPagoCODTO) o;
     return Objects.equals(this.bic, formaPagoCODTO.bic) &&
+        Objects.equals(this.bindPagoCobrado, formaPagoCODTO.bindPagoCobrado) &&
         Objects.equals(this.codBancoN19, formaPagoCODTO.codBancoN19) &&
         Objects.equals(this.codCCCCobro, formaPagoCODTO.codCCCCobro) &&
         Objects.equals(this.codN19, formaPagoCODTO.codN19) &&
@@ -616,7 +638,7 @@ public class FormaPagoCODTO {
 
   @Override
   public int hashCode() {
-    return Objects.hash(bic, codBancoN19, codCCCCobro, codN19, codOficinaN19, description, empresa, filtroN19, id, indFiscal, indFiscalAlter, indOrden, indPagoCobrado, indPersona, indPersonaAlter, indSufijoAlter, indSufijoEnvio, indTipo, indVisible, limiteOperaciones, name, propositoPago, txtDescripcionDefecto, txtPermiso, txtPresentador, txtPresentadorAlter);
+    return Objects.hash(bic, bindPagoCobrado, codBancoN19, codCCCCobro, codN19, codOficinaN19, description, empresa, filtroN19, id, indFiscal, indFiscalAlter, indOrden, indPagoCobrado, indPersona, indPersonaAlter, indSufijoAlter, indSufijoEnvio, indTipo, indVisible, limiteOperaciones, name, propositoPago, txtDescripcionDefecto, txtPermiso, txtPresentador, txtPresentadorAlter);
   }
 
 
@@ -626,6 +648,7 @@ public class FormaPagoCODTO {
     sb.append("class FormaPagoCODTO {\n");
     
     sb.append("    bic: ").append(toIndentedString(bic)).append("\n");
+    sb.append("    bindPagoCobrado: ").append(toIndentedString(bindPagoCobrado)).append("\n");
     sb.append("    codBancoN19: ").append(toIndentedString(codBancoN19)).append("\n");
     sb.append("    codCCCCobro: ").append(toIndentedString(codCCCCobro)).append("\n");
     sb.append("    codN19: ").append(toIndentedString(codN19)).append("\n");

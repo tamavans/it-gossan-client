@@ -28,7 +28,7 @@ import java.io.IOException;
 /**
  * WrapperDTORedondeoRADTOboolean
  */
-@javax.annotation.Generated(value = "es.gossan.it.gossan.codegen.languages.JavaClientCodegen", date = "2023-06-02T11:23:25.418Z")
+@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T14:09:51.882Z")
 public class WrapperDTORedondeoRADTOboolean {
   @SerializedName("dto")
   private RedondeoRADTO dto = null;

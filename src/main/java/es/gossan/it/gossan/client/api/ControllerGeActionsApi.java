@@ -10,26 +10,30 @@
  * Do not edit the class manually.
  */
 
+
 package es.gossan.it.gossan.client.api;
 
+import es.gossan.it.rest.client.ApiCallback;
+import es.gossan.it.rest.client.ApiClient;
+import es.gossan.it.rest.client.ApiException;
+import es.gossan.it.rest.client.ApiResponse;
+import es.gossan.it.gossan.client.Configuration;
+import es.gossan.it.rest.client.Pair;
+import es.gossan.it.rest.client.ProgressRequestBody;
+import es.gossan.it.rest.client.ProgressResponseBody;
+
+import com.google.gson.reflect.TypeToken;
+
 import java.io.IOException;
+
+
+import es.gossan.it.gossan.client.model.ActionGEDTO;
+
 import java.lang.reflect.Type;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
-import com.google.gson.reflect.TypeToken;
-
-import es.gossan.it.gossan.client.Configuration;
-import es.gossan.it.gossan.client.model.ActionGEDTO;
-import es.gossan.it.rest.client.ApiCallback;
-import es.gossan.it.rest.client.ApiClient;
-import es.gossan.it.rest.client.ApiException;
-import es.gossan.it.rest.client.ApiResponse;
-import es.gossan.it.rest.client.Pair;
-import es.gossan.it.rest.client.ProgressRequestBody;
-import es.gossan.it.rest.client.ProgressResponseBody;
 
 public class ControllerGeActionsApi {
     private ApiClient apiClient;
@@ -51,20 +55,14 @@ public class ControllerGeActionsApi {
     }
 
     /**
-     * Build call for createUsingPOST51
-     * 
-     * @param newParam
-     *            newParam (required)
-     * @param progressListener
-     *            Progress listener
-     * @param progressRequestListener
-     *            Progress request listener
+     * Build call for createUsingPOST
+     * @param newParam newParam (required)
+     * @param progressListener Progress listener
+     * @param progressRequestListener Progress request listener
      * @return Call to execute
-     * @throws ApiException
-     *             If fail to serialize the request body object
+     * @throws ApiException If fail to serialize the request body object
      */
-    public com.squareup.okhttp.Call createUsingPOST51Call(ActionGEDTO newParam, final ProgressResponseBody.ProgressListener progressListener,
-            final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
+    public com.squareup.okhttp.Call createUsingPOSTCall(ActionGEDTO newParam, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
         Object localVarPostBody = newParam;
 
         // create path and map variables
@@ -77,41 +75,44 @@ public class ControllerGeActionsApi {
 
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
-        final String[] localVarAccepts = { "*/*" };
+        final String[] localVarAccepts = {
+            "*/*"
+        };
         final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null)
-            localVarHeaderParams.put("Accept", localVarAccept);
+        if (localVarAccept != null) localVarHeaderParams.put("Accept", localVarAccept);
 
-        final String[] localVarContentTypes = { "application/json" };
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
         final String localVarContentType = apiClient.selectHeaderContentType(localVarContentTypes);
         localVarHeaderParams.put("Content-Type", localVarContentType);
 
-        if (progressListener != null) {
+        if(progressListener != null) {
             apiClient.getHttpClient().networkInterceptors().add(new com.squareup.okhttp.Interceptor() {
                 @Override
                 public com.squareup.okhttp.Response intercept(com.squareup.okhttp.Interceptor.Chain chain) throws IOException {
                     com.squareup.okhttp.Response originalResponse = chain.proceed(chain.request());
-                    return originalResponse.newBuilder().body(new ProgressResponseBody(originalResponse.body(), progressListener)).build();
+                    return originalResponse.newBuilder()
+                    .body(new ProgressResponseBody(originalResponse.body(), progressListener))
+                    .build();
                 }
             });
         }
 
         String[] localVarAuthNames = new String[] { "mykey" };
-        return apiClient.buildCall(localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams,
-                localVarFormParams, localVarAuthNames, progressRequestListener);
+        return apiClient.buildCall(localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarAuthNames, progressRequestListener);
     }
 
     @SuppressWarnings("rawtypes")
-    private com.squareup.okhttp.Call createUsingPOST51ValidateBeforeCall(ActionGEDTO newParam,
-            final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
-            throws ApiException {
-
+    private com.squareup.okhttp.Call createUsingPOSTValidateBeforeCall(ActionGEDTO newParam, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
+        
         // verify the required parameter 'newParam' is set
         if (newParam == null) {
-            throw new ApiException("Missing the required parameter 'newParam' when calling createUsingPOST51(Async)");
+            throw new ApiException("Missing the required parameter 'newParam' when calling createUsingPOST(Async)");
         }
+        
 
-        com.squareup.okhttp.Call call = createUsingPOST51Call(newParam, progressListener, progressRequestListener);
+        com.squareup.okhttp.Call call = createUsingPOSTCall(newParam, progressListener, progressRequestListener);
         return call;
 
     }
@@ -119,45 +120,37 @@ public class ControllerGeActionsApi {
     /**
      * create
      * 
-     * @param newParam
-     *            newParam (required)
+     * @param newParam newParam (required)
      * @return ActionGEDTO
-     * @throws ApiException
-     *             If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      */
-    public ActionGEDTO createUsingPOST51(ActionGEDTO newParam) throws ApiException {
-        ApiResponse<ActionGEDTO> resp = createUsingPOST51WithHttpInfo(newParam);
+    public ActionGEDTO createUsingPOST(ActionGEDTO newParam) throws ApiException {
+        ApiResponse<ActionGEDTO> resp = createUsingPOSTWithHttpInfo(newParam);
         return resp.getData();
     }
 
     /**
      * create
      * 
-     * @param newParam
-     *            newParam (required)
+     * @param newParam newParam (required)
      * @return ApiResponse&lt;ActionGEDTO&gt;
-     * @throws ApiException
-     *             If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      */
-    public ApiResponse<ActionGEDTO> createUsingPOST51WithHttpInfo(ActionGEDTO newParam) throws ApiException {
-        com.squareup.okhttp.Call call = createUsingPOST51ValidateBeforeCall(newParam, null, null);
-        Type localVarReturnType = new TypeToken<ActionGEDTO>() {
-        }.getType();
+    public ApiResponse<ActionGEDTO> createUsingPOSTWithHttpInfo(ActionGEDTO newParam) throws ApiException {
+        com.squareup.okhttp.Call call = createUsingPOSTValidateBeforeCall(newParam, null, null);
+        Type localVarReturnType = new TypeToken<ActionGEDTO>(){}.getType();
         return apiClient.execute(call, localVarReturnType);
     }
 
     /**
      * create (asynchronously)
      * 
-     * @param newParam
-     *            newParam (required)
-     * @param callback
-     *            The callback to be executed when the API call finishes
+     * @param newParam newParam (required)
+     * @param callback The callback to be executed when the API call finishes
      * @return The request call
-     * @throws ApiException
-     *             If fail to process the API call, e.g. serializing the request body object
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      */
-    public com.squareup.okhttp.Call createUsingPOST51Async(ActionGEDTO newParam, final ApiCallback<ActionGEDTO> callback) throws ApiException {
+    public com.squareup.okhttp.Call createUsingPOSTAsync(ActionGEDTO newParam, final ApiCallback<ActionGEDTO> callback) throws ApiException {
 
         ProgressResponseBody.ProgressListener progressListener = null;
         ProgressRequestBody.ProgressRequestListener progressRequestListener = null;
@@ -178,32 +171,25 @@ public class ControllerGeActionsApi {
             };
         }
 
-        com.squareup.okhttp.Call call = createUsingPOST51ValidateBeforeCall(newParam, progressListener, progressRequestListener);
-        Type localVarReturnType = new TypeToken<ActionGEDTO>() {
-        }.getType();
+        com.squareup.okhttp.Call call = createUsingPOSTValidateBeforeCall(newParam, progressListener, progressRequestListener);
+        Type localVarReturnType = new TypeToken<ActionGEDTO>(){}.getType();
         apiClient.executeAsync(call, localVarReturnType, callback);
         return call;
     }
-
     /**
-     * Build call for deleteUsingDELETE49
-     * 
-     * @param id
-     *            id (required)
-     * @param progressListener
-     *            Progress listener
-     * @param progressRequestListener
-     *            Progress request listener
+     * Build call for deleteUsingDELETE
+     * @param id id (required)
+     * @param progressListener Progress listener
+     * @param progressRequestListener Progress request listener
      * @return Call to execute
-     * @throws ApiException
-     *             If fail to serialize the request body object
+     * @throws ApiException If fail to serialize the request body object
      */
-    public com.squareup.okhttp.Call deleteUsingDELETE49Call(Long id, final ProgressResponseBody.ProgressListener progressListener,
-            final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
+    public com.squareup.okhttp.Call deleteUsingDELETECall(Long id, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/app/ge/actions/{id}".replaceAll("\\{" + "id" + "\\}", apiClient.escapeString(id.toString()));
+        String localVarPath = "/app/ge/actions/{id}"
+            .replaceAll("\\{" + "id" + "\\}", apiClient.escapeString(id.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -212,42 +198,44 @@ public class ControllerGeActionsApi {
 
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
-        final String[] localVarAccepts = { "*/*" };
+        final String[] localVarAccepts = {
+            "*/*"
+        };
         final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null)
-            localVarHeaderParams.put("Accept", localVarAccept);
+        if (localVarAccept != null) localVarHeaderParams.put("Accept", localVarAccept);
 
         final String[] localVarContentTypes = {
-
+            
         };
         final String localVarContentType = apiClient.selectHeaderContentType(localVarContentTypes);
         localVarHeaderParams.put("Content-Type", localVarContentType);
 
-        if (progressListener != null) {
+        if(progressListener != null) {
             apiClient.getHttpClient().networkInterceptors().add(new com.squareup.okhttp.Interceptor() {
                 @Override
                 public com.squareup.okhttp.Response intercept(com.squareup.okhttp.Interceptor.Chain chain) throws IOException {
                     com.squareup.okhttp.Response originalResponse = chain.proceed(chain.request());
-                    return originalResponse.newBuilder().body(new ProgressResponseBody(originalResponse.body(), progressListener)).build();
+                    return originalResponse.newBuilder()
+                    .body(new ProgressResponseBody(originalResponse.body(), progressListener))
+                    .build();
                 }
             });
         }
 
         String[] localVarAuthNames = new String[] { "mykey" };
-        return apiClient.buildCall(localVarPath, "DELETE", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams,
-                localVarFormParams, localVarAuthNames, progressRequestListener);
+        return apiClient.buildCall(localVarPath, "DELETE", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarAuthNames, progressRequestListener);
     }
 
     @SuppressWarnings("rawtypes")
-    private com.squareup.okhttp.Call deleteUsingDELETE49ValidateBeforeCall(Long id, final ProgressResponseBody.ProgressListener progressListener,
-            final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
-
+    private com.squareup.okhttp.Call deleteUsingDELETEValidateBeforeCall(Long id, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
+        
         // verify the required parameter 'id' is set
         if (id == null) {
-            throw new ApiException("Missing the required parameter 'id' when calling deleteUsingDELETE49(Async)");
+            throw new ApiException("Missing the required parameter 'id' when calling deleteUsingDELETE(Async)");
         }
+        
 
-        com.squareup.okhttp.Call call = deleteUsingDELETE49Call(id, progressListener, progressRequestListener);
+        com.squareup.okhttp.Call call = deleteUsingDELETECall(id, progressListener, progressRequestListener);
         return call;
 
     }
@@ -255,41 +243,34 @@ public class ControllerGeActionsApi {
     /**
      * delete
      * 
-     * @param id
-     *            id (required)
-     * @throws ApiException
-     *             If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @param id id (required)
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      */
-    public void deleteUsingDELETE49(Long id) throws ApiException {
-        deleteUsingDELETE49WithHttpInfo(id);
+    public void deleteUsingDELETE(Long id) throws ApiException {
+        deleteUsingDELETEWithHttpInfo(id);
     }
 
     /**
      * delete
      * 
-     * @param id
-     *            id (required)
+     * @param id id (required)
      * @return ApiResponse&lt;Void&gt;
-     * @throws ApiException
-     *             If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      */
-    public ApiResponse<Void> deleteUsingDELETE49WithHttpInfo(Long id) throws ApiException {
-        com.squareup.okhttp.Call call = deleteUsingDELETE49ValidateBeforeCall(id, null, null);
+    public ApiResponse<Void> deleteUsingDELETEWithHttpInfo(Long id) throws ApiException {
+        com.squareup.okhttp.Call call = deleteUsingDELETEValidateBeforeCall(id, null, null);
         return apiClient.execute(call);
     }
 
     /**
      * delete (asynchronously)
      * 
-     * @param id
-     *            id (required)
-     * @param callback
-     *            The callback to be executed when the API call finishes
+     * @param id id (required)
+     * @param callback The callback to be executed when the API call finishes
      * @return The request call
-     * @throws ApiException
-     *             If fail to process the API call, e.g. serializing the request body object
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      */
-    public com.squareup.okhttp.Call deleteUsingDELETE49Async(Long id, final ApiCallback<Void> callback) throws ApiException {
+    public com.squareup.okhttp.Call deleteUsingDELETEAsync(Long id, final ApiCallback<Void> callback) throws ApiException {
 
         ProgressResponseBody.ProgressListener progressListener = null;
         ProgressRequestBody.ProgressRequestListener progressRequestListener = null;
@@ -310,30 +291,24 @@ public class ControllerGeActionsApi {
             };
         }
 
-        com.squareup.okhttp.Call call = deleteUsingDELETE49ValidateBeforeCall(id, progressListener, progressRequestListener);
+        com.squareup.okhttp.Call call = deleteUsingDELETEValidateBeforeCall(id, progressListener, progressRequestListener);
         apiClient.executeAsync(call, callback);
         return call;
     }
-
     /**
-     * Build call for obtenerPorIDUsingGET47
-     * 
-     * @param id
-     *            id (required)
-     * @param progressListener
-     *            Progress listener
-     * @param progressRequestListener
-     *            Progress request listener
+     * Build call for obtenerPorIDUsingGET
+     * @param id id (required)
+     * @param progressListener Progress listener
+     * @param progressRequestListener Progress request listener
      * @return Call to execute
-     * @throws ApiException
-     *             If fail to serialize the request body object
+     * @throws ApiException If fail to serialize the request body object
      */
-    public com.squareup.okhttp.Call obtenerPorIDUsingGET47Call(Long id, final ProgressResponseBody.ProgressListener progressListener,
-            final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
+    public com.squareup.okhttp.Call obtenerPorIDUsingGETCall(Long id, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/app/ge/actions/{id}".replaceAll("\\{" + "id" + "\\}", apiClient.escapeString(id.toString()));
+        String localVarPath = "/app/ge/actions/{id}"
+            .replaceAll("\\{" + "id" + "\\}", apiClient.escapeString(id.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -342,42 +317,44 @@ public class ControllerGeActionsApi {
 
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
-        final String[] localVarAccepts = { "*/*" };
+        final String[] localVarAccepts = {
+            "*/*"
+        };
         final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null)
-            localVarHeaderParams.put("Accept", localVarAccept);
+        if (localVarAccept != null) localVarHeaderParams.put("Accept", localVarAccept);
 
         final String[] localVarContentTypes = {
-
+            
         };
         final String localVarContentType = apiClient.selectHeaderContentType(localVarContentTypes);
         localVarHeaderParams.put("Content-Type", localVarContentType);
 
-        if (progressListener != null) {
+        if(progressListener != null) {
             apiClient.getHttpClient().networkInterceptors().add(new com.squareup.okhttp.Interceptor() {
                 @Override
                 public com.squareup.okhttp.Response intercept(com.squareup.okhttp.Interceptor.Chain chain) throws IOException {
                     com.squareup.okhttp.Response originalResponse = chain.proceed(chain.request());
-                    return originalResponse.newBuilder().body(new ProgressResponseBody(originalResponse.body(), progressListener)).build();
+                    return originalResponse.newBuilder()
+                    .body(new ProgressResponseBody(originalResponse.body(), progressListener))
+                    .build();
                 }
             });
         }
 
         String[] localVarAuthNames = new String[] { "mykey" };
-        return apiClient.buildCall(localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams,
-                localVarFormParams, localVarAuthNames, progressRequestListener);
+        return apiClient.buildCall(localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarAuthNames, progressRequestListener);
     }
 
     @SuppressWarnings("rawtypes")
-    private com.squareup.okhttp.Call obtenerPorIDUsingGET47ValidateBeforeCall(Long id, final ProgressResponseBody.ProgressListener progressListener,
-            final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
-
+    private com.squareup.okhttp.Call obtenerPorIDUsingGETValidateBeforeCall(Long id, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
+        
         // verify the required parameter 'id' is set
         if (id == null) {
-            throw new ApiException("Missing the required parameter 'id' when calling obtenerPorIDUsingGET47(Async)");
+            throw new ApiException("Missing the required parameter 'id' when calling obtenerPorIDUsingGET(Async)");
         }
+        
 
-        com.squareup.okhttp.Call call = obtenerPorIDUsingGET47Call(id, progressListener, progressRequestListener);
+        com.squareup.okhttp.Call call = obtenerPorIDUsingGETCall(id, progressListener, progressRequestListener);
         return call;
 
     }
@@ -385,45 +362,37 @@ public class ControllerGeActionsApi {
     /**
      * obtenerPorID
      * 
-     * @param id
-     *            id (required)
+     * @param id id (required)
      * @return ActionGEDTO
-     * @throws ApiException
-     *             If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      */
-    public ActionGEDTO obtenerPorIDUsingGET47(Long id) throws ApiException {
-        ApiResponse<ActionGEDTO> resp = obtenerPorIDUsingGET47WithHttpInfo(id);
+    public ActionGEDTO obtenerPorIDUsingGET(Long id) throws ApiException {
+        ApiResponse<ActionGEDTO> resp = obtenerPorIDUsingGETWithHttpInfo(id);
         return resp.getData();
     }
 
     /**
      * obtenerPorID
      * 
-     * @param id
-     *            id (required)
+     * @param id id (required)
      * @return ApiResponse&lt;ActionGEDTO&gt;
-     * @throws ApiException
-     *             If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      */
-    public ApiResponse<ActionGEDTO> obtenerPorIDUsingGET47WithHttpInfo(Long id) throws ApiException {
-        com.squareup.okhttp.Call call = obtenerPorIDUsingGET47ValidateBeforeCall(id, null, null);
-        Type localVarReturnType = new TypeToken<ActionGEDTO>() {
-        }.getType();
+    public ApiResponse<ActionGEDTO> obtenerPorIDUsingGETWithHttpInfo(Long id) throws ApiException {
+        com.squareup.okhttp.Call call = obtenerPorIDUsingGETValidateBeforeCall(id, null, null);
+        Type localVarReturnType = new TypeToken<ActionGEDTO>(){}.getType();
         return apiClient.execute(call, localVarReturnType);
     }
 
     /**
      * obtenerPorID (asynchronously)
      * 
-     * @param id
-     *            id (required)
-     * @param callback
-     *            The callback to be executed when the API call finishes
+     * @param id id (required)
+     * @param callback The callback to be executed when the API call finishes
      * @return The request call
-     * @throws ApiException
-     *             If fail to process the API call, e.g. serializing the request body object
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      */
-    public com.squareup.okhttp.Call obtenerPorIDUsingGET47Async(Long id, final ApiCallback<ActionGEDTO> callback) throws ApiException {
+    public com.squareup.okhttp.Call obtenerPorIDUsingGETAsync(Long id, final ApiCallback<ActionGEDTO> callback) throws ApiException {
 
         ProgressResponseBody.ProgressListener progressListener = null;
         ProgressRequestBody.ProgressRequestListener progressRequestListener = null;
@@ -444,26 +413,19 @@ public class ControllerGeActionsApi {
             };
         }
 
-        com.squareup.okhttp.Call call = obtenerPorIDUsingGET47ValidateBeforeCall(id, progressListener, progressRequestListener);
-        Type localVarReturnType = new TypeToken<ActionGEDTO>() {
-        }.getType();
+        com.squareup.okhttp.Call call = obtenerPorIDUsingGETValidateBeforeCall(id, progressListener, progressRequestListener);
+        Type localVarReturnType = new TypeToken<ActionGEDTO>(){}.getType();
         apiClient.executeAsync(call, localVarReturnType, callback);
         return call;
     }
-
     /**
-     * Build call for obtenerTodosUsingGET45
-     * 
-     * @param progressListener
-     *            Progress listener
-     * @param progressRequestListener
-     *            Progress request listener
+     * Build call for obtenerTodosUsingGET
+     * @param progressListener Progress listener
+     * @param progressRequestListener Progress request listener
      * @return Call to execute
-     * @throws ApiException
-     *             If fail to serialize the request body object
+     * @throws ApiException If fail to serialize the request body object
      */
-    public com.squareup.okhttp.Call obtenerTodosUsingGET45Call(final ProgressResponseBody.ProgressListener progressListener,
-            final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
+    public com.squareup.okhttp.Call obtenerTodosUsingGETCall(final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
         Object localVarPostBody = null;
 
         // create path and map variables
@@ -476,37 +438,39 @@ public class ControllerGeActionsApi {
 
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
-        final String[] localVarAccepts = { "*/*" };
+        final String[] localVarAccepts = {
+            "*/*"
+        };
         final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null)
-            localVarHeaderParams.put("Accept", localVarAccept);
+        if (localVarAccept != null) localVarHeaderParams.put("Accept", localVarAccept);
 
         final String[] localVarContentTypes = {
-
+            
         };
         final String localVarContentType = apiClient.selectHeaderContentType(localVarContentTypes);
         localVarHeaderParams.put("Content-Type", localVarContentType);
 
-        if (progressListener != null) {
+        if(progressListener != null) {
             apiClient.getHttpClient().networkInterceptors().add(new com.squareup.okhttp.Interceptor() {
                 @Override
                 public com.squareup.okhttp.Response intercept(com.squareup.okhttp.Interceptor.Chain chain) throws IOException {
                     com.squareup.okhttp.Response originalResponse = chain.proceed(chain.request());
-                    return originalResponse.newBuilder().body(new ProgressResponseBody(originalResponse.body(), progressListener)).build();
+                    return originalResponse.newBuilder()
+                    .body(new ProgressResponseBody(originalResponse.body(), progressListener))
+                    .build();
                 }
             });
         }
 
         String[] localVarAuthNames = new String[] { "mykey" };
-        return apiClient.buildCall(localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams,
-                localVarFormParams, localVarAuthNames, progressRequestListener);
+        return apiClient.buildCall(localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarAuthNames, progressRequestListener);
     }
 
     @SuppressWarnings("rawtypes")
-    private com.squareup.okhttp.Call obtenerTodosUsingGET45ValidateBeforeCall(final ProgressResponseBody.ProgressListener progressListener,
-            final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
+    private com.squareup.okhttp.Call obtenerTodosUsingGETValidateBeforeCall(final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
+        
 
-        com.squareup.okhttp.Call call = obtenerTodosUsingGET45Call(progressListener, progressRequestListener);
+        com.squareup.okhttp.Call call = obtenerTodosUsingGETCall(progressListener, progressRequestListener);
         return call;
 
     }
@@ -515,11 +479,10 @@ public class ControllerGeActionsApi {
      * obtenerTodos
      * 
      * @return List&lt;ActionGEDTO&gt;
-     * @throws ApiException
-     *             If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      */
-    public List<ActionGEDTO> obtenerTodosUsingGET45() throws ApiException {
-        ApiResponse<List<ActionGEDTO>> resp = obtenerTodosUsingGET45WithHttpInfo();
+    public List<ActionGEDTO> obtenerTodosUsingGET() throws ApiException {
+        ApiResponse<List<ActionGEDTO>> resp = obtenerTodosUsingGETWithHttpInfo();
         return resp.getData();
     }
 
@@ -527,26 +490,22 @@ public class ControllerGeActionsApi {
      * obtenerTodos
      * 
      * @return ApiResponse&lt;List&lt;ActionGEDTO&gt;&gt;
-     * @throws ApiException
-     *             If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      */
-    public ApiResponse<List<ActionGEDTO>> obtenerTodosUsingGET45WithHttpInfo() throws ApiException {
-        com.squareup.okhttp.Call call = obtenerTodosUsingGET45ValidateBeforeCall(null, null);
-        Type localVarReturnType = new TypeToken<List<ActionGEDTO>>() {
-        }.getType();
+    public ApiResponse<List<ActionGEDTO>> obtenerTodosUsingGETWithHttpInfo() throws ApiException {
+        com.squareup.okhttp.Call call = obtenerTodosUsingGETValidateBeforeCall(null, null);
+        Type localVarReturnType = new TypeToken<List<ActionGEDTO>>(){}.getType();
         return apiClient.execute(call, localVarReturnType);
     }
 
     /**
      * obtenerTodos (asynchronously)
      * 
-     * @param callback
-     *            The callback to be executed when the API call finishes
+     * @param callback The callback to be executed when the API call finishes
      * @return The request call
-     * @throws ApiException
-     *             If fail to process the API call, e.g. serializing the request body object
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      */
-    public com.squareup.okhttp.Call obtenerTodosUsingGET45Async(final ApiCallback<List<ActionGEDTO>> callback) throws ApiException {
+    public com.squareup.okhttp.Call obtenerTodosUsingGETAsync(final ApiCallback<List<ActionGEDTO>> callback) throws ApiException {
 
         ProgressResponseBody.ProgressListener progressListener = null;
         ProgressRequestBody.ProgressRequestListener progressRequestListener = null;
@@ -567,28 +526,20 @@ public class ControllerGeActionsApi {
             };
         }
 
-        com.squareup.okhttp.Call call = obtenerTodosUsingGET45ValidateBeforeCall(progressListener, progressRequestListener);
-        Type localVarReturnType = new TypeToken<List<ActionGEDTO>>() {
-        }.getType();
+        com.squareup.okhttp.Call call = obtenerTodosUsingGETValidateBeforeCall(progressListener, progressRequestListener);
+        Type localVarReturnType = new TypeToken<List<ActionGEDTO>>(){}.getType();
         apiClient.executeAsync(call, localVarReturnType, callback);
         return call;
     }
-
     /**
-     * Build call for searchUsingPOST50
-     * 
-     * @param dto
-     *            dto (required)
-     * @param progressListener
-     *            Progress listener
-     * @param progressRequestListener
-     *            Progress request listener
+     * Build call for searchUsingPOST
+     * @param dto dto (required)
+     * @param progressListener Progress listener
+     * @param progressRequestListener Progress request listener
      * @return Call to execute
-     * @throws ApiException
-     *             If fail to serialize the request body object
+     * @throws ApiException If fail to serialize the request body object
      */
-    public com.squareup.okhttp.Call searchUsingPOST50Call(ActionGEDTO dto, final ProgressResponseBody.ProgressListener progressListener,
-            final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
+    public com.squareup.okhttp.Call searchUsingPOSTCall(ActionGEDTO dto, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
         Object localVarPostBody = dto;
 
         // create path and map variables
@@ -601,41 +552,44 @@ public class ControllerGeActionsApi {
 
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
-        final String[] localVarAccepts = { "*/*" };
+        final String[] localVarAccepts = {
+            "*/*"
+        };
         final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null)
-            localVarHeaderParams.put("Accept", localVarAccept);
+        if (localVarAccept != null) localVarHeaderParams.put("Accept", localVarAccept);
 
-        final String[] localVarContentTypes = { "application/json" };
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
         final String localVarContentType = apiClient.selectHeaderContentType(localVarContentTypes);
         localVarHeaderParams.put("Content-Type", localVarContentType);
 
-        if (progressListener != null) {
+        if(progressListener != null) {
             apiClient.getHttpClient().networkInterceptors().add(new com.squareup.okhttp.Interceptor() {
                 @Override
                 public com.squareup.okhttp.Response intercept(com.squareup.okhttp.Interceptor.Chain chain) throws IOException {
                     com.squareup.okhttp.Response originalResponse = chain.proceed(chain.request());
-                    return originalResponse.newBuilder().body(new ProgressResponseBody(originalResponse.body(), progressListener)).build();
+                    return originalResponse.newBuilder()
+                    .body(new ProgressResponseBody(originalResponse.body(), progressListener))
+                    .build();
                 }
             });
         }
 
         String[] localVarAuthNames = new String[] { "mykey" };
-        return apiClient.buildCall(localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams,
-                localVarFormParams, localVarAuthNames, progressRequestListener);
+        return apiClient.buildCall(localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarAuthNames, progressRequestListener);
     }
 
     @SuppressWarnings("rawtypes")
-    private com.squareup.okhttp.Call searchUsingPOST50ValidateBeforeCall(ActionGEDTO dto,
-            final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
-            throws ApiException {
-
+    private com.squareup.okhttp.Call searchUsingPOSTValidateBeforeCall(ActionGEDTO dto, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
+        
         // verify the required parameter 'dto' is set
         if (dto == null) {
-            throw new ApiException("Missing the required parameter 'dto' when calling searchUsingPOST50(Async)");
+            throw new ApiException("Missing the required parameter 'dto' when calling searchUsingPOST(Async)");
         }
+        
 
-        com.squareup.okhttp.Call call = searchUsingPOST50Call(dto, progressListener, progressRequestListener);
+        com.squareup.okhttp.Call call = searchUsingPOSTCall(dto, progressListener, progressRequestListener);
         return call;
 
     }
@@ -643,45 +597,37 @@ public class ControllerGeActionsApi {
     /**
      * search
      * 
-     * @param dto
-     *            dto (required)
+     * @param dto dto (required)
      * @return List&lt;ActionGEDTO&gt;
-     * @throws ApiException
-     *             If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      */
-    public List<ActionGEDTO> searchUsingPOST50(ActionGEDTO dto) throws ApiException {
-        ApiResponse<List<ActionGEDTO>> resp = searchUsingPOST50WithHttpInfo(dto);
+    public List<ActionGEDTO> searchUsingPOST(ActionGEDTO dto) throws ApiException {
+        ApiResponse<List<ActionGEDTO>> resp = searchUsingPOSTWithHttpInfo(dto);
         return resp.getData();
     }
 
     /**
      * search
      * 
-     * @param dto
-     *            dto (required)
+     * @param dto dto (required)
      * @return ApiResponse&lt;List&lt;ActionGEDTO&gt;&gt;
-     * @throws ApiException
-     *             If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      */
-    public ApiResponse<List<ActionGEDTO>> searchUsingPOST50WithHttpInfo(ActionGEDTO dto) throws ApiException {
-        com.squareup.okhttp.Call call = searchUsingPOST50ValidateBeforeCall(dto, null, null);
-        Type localVarReturnType = new TypeToken<List<ActionGEDTO>>() {
-        }.getType();
+    public ApiResponse<List<ActionGEDTO>> searchUsingPOSTWithHttpInfo(ActionGEDTO dto) throws ApiException {
+        com.squareup.okhttp.Call call = searchUsingPOSTValidateBeforeCall(dto, null, null);
+        Type localVarReturnType = new TypeToken<List<ActionGEDTO>>(){}.getType();
         return apiClient.execute(call, localVarReturnType);
     }
 
     /**
      * search (asynchronously)
      * 
-     * @param dto
-     *            dto (required)
-     * @param callback
-     *            The callback to be executed when the API call finishes
+     * @param dto dto (required)
+     * @param callback The callback to be executed when the API call finishes
      * @return The request call
-     * @throws ApiException
-     *             If fail to process the API call, e.g. serializing the request body object
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      */
-    public com.squareup.okhttp.Call searchUsingPOST50Async(ActionGEDTO dto, final ApiCallback<List<ActionGEDTO>> callback) throws ApiException {
+    public com.squareup.okhttp.Call searchUsingPOSTAsync(ActionGEDTO dto, final ApiCallback<List<ActionGEDTO>> callback) throws ApiException {
 
         ProgressResponseBody.ProgressListener progressListener = null;
         ProgressRequestBody.ProgressRequestListener progressRequestListener = null;
@@ -702,28 +648,20 @@ public class ControllerGeActionsApi {
             };
         }
 
-        com.squareup.okhttp.Call call = searchUsingPOST50ValidateBeforeCall(dto, progressListener, progressRequestListener);
-        Type localVarReturnType = new TypeToken<List<ActionGEDTO>>() {
-        }.getType();
+        com.squareup.okhttp.Call call = searchUsingPOSTValidateBeforeCall(dto, progressListener, progressRequestListener);
+        Type localVarReturnType = new TypeToken<List<ActionGEDTO>>(){}.getType();
         apiClient.executeAsync(call, localVarReturnType, callback);
         return call;
     }
-
     /**
-     * Build call for updateUsingPUT45
-     * 
-     * @param modifyParam
-     *            modifyParam (required)
-     * @param progressListener
-     *            Progress listener
-     * @param progressRequestListener
-     *            Progress request listener
+     * Build call for updateUsingPUT
+     * @param modifyParam modifyParam (required)
+     * @param progressListener Progress listener
+     * @param progressRequestListener Progress request listener
      * @return Call to execute
-     * @throws ApiException
-     *             If fail to serialize the request body object
+     * @throws ApiException If fail to serialize the request body object
      */
-    public com.squareup.okhttp.Call updateUsingPUT45Call(ActionGEDTO modifyParam, final ProgressResponseBody.ProgressListener progressListener,
-            final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
+    public com.squareup.okhttp.Call updateUsingPUTCall(ActionGEDTO modifyParam, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
         Object localVarPostBody = modifyParam;
 
         // create path and map variables
@@ -736,41 +674,44 @@ public class ControllerGeActionsApi {
 
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
-        final String[] localVarAccepts = { "*/*" };
+        final String[] localVarAccepts = {
+            "*/*"
+        };
         final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null)
-            localVarHeaderParams.put("Accept", localVarAccept);
+        if (localVarAccept != null) localVarHeaderParams.put("Accept", localVarAccept);
 
-        final String[] localVarContentTypes = { "application/json" };
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
         final String localVarContentType = apiClient.selectHeaderContentType(localVarContentTypes);
         localVarHeaderParams.put("Content-Type", localVarContentType);
 
-        if (progressListener != null) {
+        if(progressListener != null) {
             apiClient.getHttpClient().networkInterceptors().add(new com.squareup.okhttp.Interceptor() {
                 @Override
                 public com.squareup.okhttp.Response intercept(com.squareup.okhttp.Interceptor.Chain chain) throws IOException {
                     com.squareup.okhttp.Response originalResponse = chain.proceed(chain.request());
-                    return originalResponse.newBuilder().body(new ProgressResponseBody(originalResponse.body(), progressListener)).build();
+                    return originalResponse.newBuilder()
+                    .body(new ProgressResponseBody(originalResponse.body(), progressListener))
+                    .build();
                 }
             });
         }
 
         String[] localVarAuthNames = new String[] { "mykey" };
-        return apiClient.buildCall(localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams,
-                localVarFormParams, localVarAuthNames, progressRequestListener);
+        return apiClient.buildCall(localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarAuthNames, progressRequestListener);
     }
 
     @SuppressWarnings("rawtypes")
-    private com.squareup.okhttp.Call updateUsingPUT45ValidateBeforeCall(ActionGEDTO modifyParam,
-            final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
-            throws ApiException {
-
+    private com.squareup.okhttp.Call updateUsingPUTValidateBeforeCall(ActionGEDTO modifyParam, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
+        
         // verify the required parameter 'modifyParam' is set
         if (modifyParam == null) {
-            throw new ApiException("Missing the required parameter 'modifyParam' when calling updateUsingPUT45(Async)");
+            throw new ApiException("Missing the required parameter 'modifyParam' when calling updateUsingPUT(Async)");
         }
+        
 
-        com.squareup.okhttp.Call call = updateUsingPUT45Call(modifyParam, progressListener, progressRequestListener);
+        com.squareup.okhttp.Call call = updateUsingPUTCall(modifyParam, progressListener, progressRequestListener);
         return call;
 
     }
@@ -778,45 +719,37 @@ public class ControllerGeActionsApi {
     /**
      * update
      * 
-     * @param modifyParam
-     *            modifyParam (required)
+     * @param modifyParam modifyParam (required)
      * @return ActionGEDTO
-     * @throws ApiException
-     *             If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      */
-    public ActionGEDTO updateUsingPUT45(ActionGEDTO modifyParam) throws ApiException {
-        ApiResponse<ActionGEDTO> resp = updateUsingPUT45WithHttpInfo(modifyParam);
+    public ActionGEDTO updateUsingPUT(ActionGEDTO modifyParam) throws ApiException {
+        ApiResponse<ActionGEDTO> resp = updateUsingPUTWithHttpInfo(modifyParam);
         return resp.getData();
     }
 
     /**
      * update
      * 
-     * @param modifyParam
-     *            modifyParam (required)
+     * @param modifyParam modifyParam (required)
      * @return ApiResponse&lt;ActionGEDTO&gt;
-     * @throws ApiException
-     *             If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      */
-    public ApiResponse<ActionGEDTO> updateUsingPUT45WithHttpInfo(ActionGEDTO modifyParam) throws ApiException {
-        com.squareup.okhttp.Call call = updateUsingPUT45ValidateBeforeCall(modifyParam, null, null);
-        Type localVarReturnType = new TypeToken<ActionGEDTO>() {
-        }.getType();
+    public ApiResponse<ActionGEDTO> updateUsingPUTWithHttpInfo(ActionGEDTO modifyParam) throws ApiException {
+        com.squareup.okhttp.Call call = updateUsingPUTValidateBeforeCall(modifyParam, null, null);
+        Type localVarReturnType = new TypeToken<ActionGEDTO>(){}.getType();
         return apiClient.execute(call, localVarReturnType);
     }
 
     /**
      * update (asynchronously)
      * 
-     * @param modifyParam
-     *            modifyParam (required)
-     * @param callback
-     *            The callback to be executed when the API call finishes
+     * @param modifyParam modifyParam (required)
+     * @param callback The callback to be executed when the API call finishes
      * @return The request call
-     * @throws ApiException
-     *             If fail to process the API call, e.g. serializing the request body object
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      */
-    public com.squareup.okhttp.Call updateUsingPUT45Async(ActionGEDTO modifyParam, final ApiCallback<ActionGEDTO> callback) throws ApiException {
+    public com.squareup.okhttp.Call updateUsingPUTAsync(ActionGEDTO modifyParam, final ApiCallback<ActionGEDTO> callback) throws ApiException {
 
         ProgressResponseBody.ProgressListener progressListener = null;
         ProgressRequestBody.ProgressRequestListener progressRequestListener = null;
@@ -837,9 +770,8 @@ public class ControllerGeActionsApi {
             };
         }
 
-        com.squareup.okhttp.Call call = updateUsingPUT45ValidateBeforeCall(modifyParam, progressListener, progressRequestListener);
-        Type localVarReturnType = new TypeToken<ActionGEDTO>() {
-        }.getType();
+        com.squareup.okhttp.Call call = updateUsingPUTValidateBeforeCall(modifyParam, progressListener, progressRequestListener);
+        Type localVarReturnType = new TypeToken<ActionGEDTO>(){}.getType();
         apiClient.executeAsync(call, localVarReturnType, callback);
         return call;
     }

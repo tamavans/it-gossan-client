@@ -10,26 +10,30 @@
  * Do not edit the class manually.
  */
 
+
 package es.gossan.it.gossan.client.api;
 
+import es.gossan.it.rest.client.ApiCallback;
+import es.gossan.it.rest.client.ApiClient;
+import es.gossan.it.rest.client.ApiException;
+import es.gossan.it.rest.client.ApiResponse;
+import es.gossan.it.gossan.client.Configuration;
+import es.gossan.it.rest.client.Pair;
+import es.gossan.it.rest.client.ProgressRequestBody;
+import es.gossan.it.rest.client.ProgressResponseBody;
+
+import com.google.gson.reflect.TypeToken;
+
 import java.io.IOException;
+
+
+import es.gossan.it.gossan.client.model.AbonadoServicioCCDTO;
+
 import java.lang.reflect.Type;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
-import com.google.gson.reflect.TypeToken;
-
-import es.gossan.it.gossan.client.Configuration;
-import es.gossan.it.gossan.client.model.AbonadoServicioCCDTO;
-import es.gossan.it.rest.client.ApiCallback;
-import es.gossan.it.rest.client.ApiClient;
-import es.gossan.it.rest.client.ApiException;
-import es.gossan.it.rest.client.ApiResponse;
-import es.gossan.it.rest.client.Pair;
-import es.gossan.it.rest.client.ProgressRequestBody;
-import es.gossan.it.rest.client.ProgressResponseBody;
 
 public class ControllerCcAbonadoServicioApi {
     private ApiClient apiClient;
@@ -52,20 +56,13 @@ public class ControllerCcAbonadoServicioApi {
 
     /**
      * Build call for actualizarSuspensionUsingPUT
-     * 
-     * @param dto
-     *            dto (required)
-     * @param progressListener
-     *            Progress listener
-     * @param progressRequestListener
-     *            Progress request listener
+     * @param dto dto (required)
+     * @param progressListener Progress listener
+     * @param progressRequestListener Progress request listener
      * @return Call to execute
-     * @throws ApiException
-     *             If fail to serialize the request body object
+     * @throws ApiException If fail to serialize the request body object
      */
-    public com.squareup.okhttp.Call actualizarSuspensionUsingPUTCall(AbonadoServicioCCDTO dto,
-            final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
-            throws ApiException {
+    public com.squareup.okhttp.Call actualizarSuspensionUsingPUTCall(AbonadoServicioCCDTO dto, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
         Object localVarPostBody = dto;
 
         // create path and map variables
@@ -78,39 +75,42 @@ public class ControllerCcAbonadoServicioApi {
 
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
-        final String[] localVarAccepts = { "*/*" };
+        final String[] localVarAccepts = {
+            "*/*"
+        };
         final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null)
-            localVarHeaderParams.put("Accept", localVarAccept);
+        if (localVarAccept != null) localVarHeaderParams.put("Accept", localVarAccept);
 
-        final String[] localVarContentTypes = { "application/json" };
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
         final String localVarContentType = apiClient.selectHeaderContentType(localVarContentTypes);
         localVarHeaderParams.put("Content-Type", localVarContentType);
 
-        if (progressListener != null) {
+        if(progressListener != null) {
             apiClient.getHttpClient().networkInterceptors().add(new com.squareup.okhttp.Interceptor() {
                 @Override
                 public com.squareup.okhttp.Response intercept(com.squareup.okhttp.Interceptor.Chain chain) throws IOException {
                     com.squareup.okhttp.Response originalResponse = chain.proceed(chain.request());
-                    return originalResponse.newBuilder().body(new ProgressResponseBody(originalResponse.body(), progressListener)).build();
+                    return originalResponse.newBuilder()
+                    .body(new ProgressResponseBody(originalResponse.body(), progressListener))
+                    .build();
                 }
             });
         }
 
         String[] localVarAuthNames = new String[] { "mykey" };
-        return apiClient.buildCall(localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams,
-                localVarFormParams, localVarAuthNames, progressRequestListener);
+        return apiClient.buildCall(localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarAuthNames, progressRequestListener);
     }
 
     @SuppressWarnings("rawtypes")
-    private com.squareup.okhttp.Call actualizarSuspensionUsingPUTValidateBeforeCall(AbonadoServicioCCDTO dto,
-            final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
-            throws ApiException {
-
+    private com.squareup.okhttp.Call actualizarSuspensionUsingPUTValidateBeforeCall(AbonadoServicioCCDTO dto, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
+        
         // verify the required parameter 'dto' is set
         if (dto == null) {
             throw new ApiException("Missing the required parameter 'dto' when calling actualizarSuspensionUsingPUT(Async)");
         }
+        
 
         com.squareup.okhttp.Call call = actualizarSuspensionUsingPUTCall(dto, progressListener, progressRequestListener);
         return call;
@@ -120,10 +120,8 @@ public class ControllerCcAbonadoServicioApi {
     /**
      * actualizarSuspension
      * 
-     * @param dto
-     *            dto (required)
-     * @throws ApiException
-     *             If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @param dto dto (required)
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      */
     public void actualizarSuspensionUsingPUT(AbonadoServicioCCDTO dto) throws ApiException {
         actualizarSuspensionUsingPUTWithHttpInfo(dto);
@@ -132,11 +130,9 @@ public class ControllerCcAbonadoServicioApi {
     /**
      * actualizarSuspension
      * 
-     * @param dto
-     *            dto (required)
+     * @param dto dto (required)
      * @return ApiResponse&lt;Void&gt;
-     * @throws ApiException
-     *             If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      */
     public ApiResponse<Void> actualizarSuspensionUsingPUTWithHttpInfo(AbonadoServicioCCDTO dto) throws ApiException {
         com.squareup.okhttp.Call call = actualizarSuspensionUsingPUTValidateBeforeCall(dto, null, null);
@@ -146,16 +142,12 @@ public class ControllerCcAbonadoServicioApi {
     /**
      * actualizarSuspension (asynchronously)
      * 
-     * @param dto
-     *            dto (required)
-     * @param callback
-     *            The callback to be executed when the API call finishes
+     * @param dto dto (required)
+     * @param callback The callback to be executed when the API call finishes
      * @return The request call
-     * @throws ApiException
-     *             If fail to process the API call, e.g. serializing the request body object
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      */
-    public com.squareup.okhttp.Call actualizarSuspensionUsingPUTAsync(AbonadoServicioCCDTO dto, final ApiCallback<Void> callback)
-            throws ApiException {
+    public com.squareup.okhttp.Call actualizarSuspensionUsingPUTAsync(AbonadoServicioCCDTO dto, final ApiCallback<Void> callback) throws ApiException {
 
         ProgressResponseBody.ProgressListener progressListener = null;
         ProgressRequestBody.ProgressRequestListener progressRequestListener = null;
@@ -180,154 +172,15 @@ public class ControllerCcAbonadoServicioApi {
         apiClient.executeAsync(call, callback);
         return call;
     }
-
     /**
      * Build call for altaSuspensionUsingPOST
-     * 
-     * @param _list
-     *            list (required)
-     * @param progressListener
-     *            Progress listener
-     * @param progressRequestListener
-     *            Progress request listener
+     * @param dto dto (required)
+     * @param progressListener Progress listener
+     * @param progressRequestListener Progress request listener
      * @return Call to execute
-     * @throws ApiException
-     *             If fail to serialize the request body object
+     * @throws ApiException If fail to serialize the request body object
      */
-    public com.squareup.okhttp.Call altaSuspensionUsingPOSTCall(List<AbonadoServicioCCDTO> _list,
-            final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
-            throws ApiException {
-        Object localVarPostBody = _list;
-
-        // create path and map variables
-        String localVarPath = "/app/cc/abonado-servicio/suspension/all";
-
-        List<Pair> localVarQueryParams = new ArrayList<Pair>();
-        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
-
-        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
-
-        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
-
-        final String[] localVarAccepts = { "*/*" };
-        final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null)
-            localVarHeaderParams.put("Accept", localVarAccept);
-
-        final String[] localVarContentTypes = { "application/json" };
-        final String localVarContentType = apiClient.selectHeaderContentType(localVarContentTypes);
-        localVarHeaderParams.put("Content-Type", localVarContentType);
-
-        if (progressListener != null) {
-            apiClient.getHttpClient().networkInterceptors().add(new com.squareup.okhttp.Interceptor() {
-                @Override
-                public com.squareup.okhttp.Response intercept(com.squareup.okhttp.Interceptor.Chain chain) throws IOException {
-                    com.squareup.okhttp.Response originalResponse = chain.proceed(chain.request());
-                    return originalResponse.newBuilder().body(new ProgressResponseBody(originalResponse.body(), progressListener)).build();
-                }
-            });
-        }
-
-        String[] localVarAuthNames = new String[] { "mykey" };
-        return apiClient.buildCall(localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams,
-                localVarFormParams, localVarAuthNames, progressRequestListener);
-    }
-
-    @SuppressWarnings("rawtypes")
-    private com.squareup.okhttp.Call altaSuspensionUsingPOSTValidateBeforeCall(List<AbonadoServicioCCDTO> _list,
-            final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
-            throws ApiException {
-
-        // verify the required parameter '_list' is set
-        if (_list == null) {
-            throw new ApiException("Missing the required parameter '_list' when calling altaSuspensionUsingPOST(Async)");
-        }
-
-        com.squareup.okhttp.Call call = altaSuspensionUsingPOSTCall(_list, progressListener, progressRequestListener);
-        return call;
-
-    }
-
-    /**
-     * altaSuspension
-     * 
-     * @param _list
-     *            list (required)
-     * @throws ApiException
-     *             If fail to call the API, e.g. server error or cannot deserialize the response body
-     */
-    public void altaSuspensionUsingPOST(List<AbonadoServicioCCDTO> _list) throws ApiException {
-        altaSuspensionUsingPOSTWithHttpInfo(_list);
-    }
-
-    /**
-     * altaSuspension
-     * 
-     * @param _list
-     *            list (required)
-     * @return ApiResponse&lt;Void&gt;
-     * @throws ApiException
-     *             If fail to call the API, e.g. server error or cannot deserialize the response body
-     */
-    public ApiResponse<Void> altaSuspensionUsingPOSTWithHttpInfo(List<AbonadoServicioCCDTO> _list) throws ApiException {
-        com.squareup.okhttp.Call call = altaSuspensionUsingPOSTValidateBeforeCall(_list, null, null);
-        return apiClient.execute(call);
-    }
-
-    /**
-     * altaSuspension (asynchronously)
-     * 
-     * @param _list
-     *            list (required)
-     * @param callback
-     *            The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException
-     *             If fail to process the API call, e.g. serializing the request body object
-     */
-    public com.squareup.okhttp.Call altaSuspensionUsingPOSTAsync(List<AbonadoServicioCCDTO> _list, final ApiCallback<Void> callback)
-            throws ApiException {
-
-        ProgressResponseBody.ProgressListener progressListener = null;
-        ProgressRequestBody.ProgressRequestListener progressRequestListener = null;
-
-        if (callback != null) {
-            progressListener = new ProgressResponseBody.ProgressListener() {
-                @Override
-                public void update(long bytesRead, long contentLength, boolean done) {
-                    callback.onDownloadProgress(bytesRead, contentLength, done);
-                }
-            };
-
-            progressRequestListener = new ProgressRequestBody.ProgressRequestListener() {
-                @Override
-                public void onRequestProgress(long bytesWritten, long contentLength, boolean done) {
-                    callback.onUploadProgress(bytesWritten, contentLength, done);
-                }
-            };
-        }
-
-        com.squareup.okhttp.Call call = altaSuspensionUsingPOSTValidateBeforeCall(_list, progressListener, progressRequestListener);
-        apiClient.executeAsync(call, callback);
-        return call;
-    }
-
-    /**
-     * Build call for altaSuspensionUsingPOST1
-     * 
-     * @param dto
-     *            dto (required)
-     * @param progressListener
-     *            Progress listener
-     * @param progressRequestListener
-     *            Progress request listener
-     * @return Call to execute
-     * @throws ApiException
-     *             If fail to serialize the request body object
-     */
-    public com.squareup.okhttp.Call altaSuspensionUsingPOST1Call(AbonadoServicioCCDTO dto,
-            final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
-            throws ApiException {
+    public com.squareup.okhttp.Call altaSuspensionUsingPOSTCall(AbonadoServicioCCDTO dto, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
         Object localVarPostBody = dto;
 
         // create path and map variables
@@ -340,41 +193,44 @@ public class ControllerCcAbonadoServicioApi {
 
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
-        final String[] localVarAccepts = { "*/*" };
+        final String[] localVarAccepts = {
+            "*/*"
+        };
         final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null)
-            localVarHeaderParams.put("Accept", localVarAccept);
+        if (localVarAccept != null) localVarHeaderParams.put("Accept", localVarAccept);
 
-        final String[] localVarContentTypes = { "application/json" };
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
         final String localVarContentType = apiClient.selectHeaderContentType(localVarContentTypes);
         localVarHeaderParams.put("Content-Type", localVarContentType);
 
-        if (progressListener != null) {
+        if(progressListener != null) {
             apiClient.getHttpClient().networkInterceptors().add(new com.squareup.okhttp.Interceptor() {
                 @Override
                 public com.squareup.okhttp.Response intercept(com.squareup.okhttp.Interceptor.Chain chain) throws IOException {
                     com.squareup.okhttp.Response originalResponse = chain.proceed(chain.request());
-                    return originalResponse.newBuilder().body(new ProgressResponseBody(originalResponse.body(), progressListener)).build();
+                    return originalResponse.newBuilder()
+                    .body(new ProgressResponseBody(originalResponse.body(), progressListener))
+                    .build();
                 }
             });
         }
 
         String[] localVarAuthNames = new String[] { "mykey" };
-        return apiClient.buildCall(localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams,
-                localVarFormParams, localVarAuthNames, progressRequestListener);
+        return apiClient.buildCall(localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarAuthNames, progressRequestListener);
     }
 
     @SuppressWarnings("rawtypes")
-    private com.squareup.okhttp.Call altaSuspensionUsingPOST1ValidateBeforeCall(AbonadoServicioCCDTO dto,
-            final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
-            throws ApiException {
-
+    private com.squareup.okhttp.Call altaSuspensionUsingPOSTValidateBeforeCall(AbonadoServicioCCDTO dto, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
+        
         // verify the required parameter 'dto' is set
         if (dto == null) {
-            throw new ApiException("Missing the required parameter 'dto' when calling altaSuspensionUsingPOST1(Async)");
+            throw new ApiException("Missing the required parameter 'dto' when calling altaSuspensionUsingPOST(Async)");
         }
+        
 
-        com.squareup.okhttp.Call call = altaSuspensionUsingPOST1Call(dto, progressListener, progressRequestListener);
+        com.squareup.okhttp.Call call = altaSuspensionUsingPOSTCall(dto, progressListener, progressRequestListener);
         return call;
 
     }
@@ -382,41 +238,34 @@ public class ControllerCcAbonadoServicioApi {
     /**
      * altaSuspension
      * 
-     * @param dto
-     *            dto (required)
-     * @throws ApiException
-     *             If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @param dto dto (required)
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      */
-    public void altaSuspensionUsingPOST1(AbonadoServicioCCDTO dto) throws ApiException {
-        altaSuspensionUsingPOST1WithHttpInfo(dto);
+    public void altaSuspensionUsingPOST(AbonadoServicioCCDTO dto) throws ApiException {
+        altaSuspensionUsingPOSTWithHttpInfo(dto);
     }
 
     /**
      * altaSuspension
      * 
-     * @param dto
-     *            dto (required)
+     * @param dto dto (required)
      * @return ApiResponse&lt;Void&gt;
-     * @throws ApiException
-     *             If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      */
-    public ApiResponse<Void> altaSuspensionUsingPOST1WithHttpInfo(AbonadoServicioCCDTO dto) throws ApiException {
-        com.squareup.okhttp.Call call = altaSuspensionUsingPOST1ValidateBeforeCall(dto, null, null);
+    public ApiResponse<Void> altaSuspensionUsingPOSTWithHttpInfo(AbonadoServicioCCDTO dto) throws ApiException {
+        com.squareup.okhttp.Call call = altaSuspensionUsingPOSTValidateBeforeCall(dto, null, null);
         return apiClient.execute(call);
     }
 
     /**
      * altaSuspension (asynchronously)
      * 
-     * @param dto
-     *            dto (required)
-     * @param callback
-     *            The callback to be executed when the API call finishes
+     * @param dto dto (required)
+     * @param callback The callback to be executed when the API call finishes
      * @return The request call
-     * @throws ApiException
-     *             If fail to process the API call, e.g. serializing the request body object
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      */
-    public com.squareup.okhttp.Call altaSuspensionUsingPOST1Async(AbonadoServicioCCDTO dto, final ApiCallback<Void> callback) throws ApiException {
+    public com.squareup.okhttp.Call altaSuspensionUsingPOSTAsync(AbonadoServicioCCDTO dto, final ApiCallback<Void> callback) throws ApiException {
 
         ProgressResponseBody.ProgressListener progressListener = null;
         ProgressRequestBody.ProgressRequestListener progressRequestListener = null;
@@ -437,27 +286,137 @@ public class ControllerCcAbonadoServicioApi {
             };
         }
 
-        com.squareup.okhttp.Call call = altaSuspensionUsingPOST1ValidateBeforeCall(dto, progressListener, progressRequestListener);
+        com.squareup.okhttp.Call call = altaSuspensionUsingPOSTValidateBeforeCall(dto, progressListener, progressRequestListener);
         apiClient.executeAsync(call, callback);
         return call;
     }
+    /**
+     * Build call for altaSuspensionUsingPOST_0
+     * @param _list list (required)
+     * @param progressListener Progress listener
+     * @param progressRequestListener Progress request listener
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     */
+    public com.squareup.okhttp.Call altaSuspensionUsingPOST_0Call(List<AbonadoServicioCCDTO> _list, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
+        Object localVarPostBody = _list;
+
+        // create path and map variables
+        String localVarPath = "/app/cc/abonado-servicio/suspension/all";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "*/*"
+        };
+        final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) localVarHeaderParams.put("Accept", localVarAccept);
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = apiClient.selectHeaderContentType(localVarContentTypes);
+        localVarHeaderParams.put("Content-Type", localVarContentType);
+
+        if(progressListener != null) {
+            apiClient.getHttpClient().networkInterceptors().add(new com.squareup.okhttp.Interceptor() {
+                @Override
+                public com.squareup.okhttp.Response intercept(com.squareup.okhttp.Interceptor.Chain chain) throws IOException {
+                    com.squareup.okhttp.Response originalResponse = chain.proceed(chain.request());
+                    return originalResponse.newBuilder()
+                    .body(new ProgressResponseBody(originalResponse.body(), progressListener))
+                    .build();
+                }
+            });
+        }
+
+        String[] localVarAuthNames = new String[] { "mykey" };
+        return apiClient.buildCall(localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarAuthNames, progressRequestListener);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private com.squareup.okhttp.Call altaSuspensionUsingPOST_0ValidateBeforeCall(List<AbonadoServicioCCDTO> _list, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
+        
+        // verify the required parameter '_list' is set
+        if (_list == null) {
+            throw new ApiException("Missing the required parameter '_list' when calling altaSuspensionUsingPOST_0(Async)");
+        }
+        
+
+        com.squareup.okhttp.Call call = altaSuspensionUsingPOST_0Call(_list, progressListener, progressRequestListener);
+        return call;
+
+    }
 
     /**
-     * Build call for buscarSuspensionUsingPOST
+     * altaSuspension
      * 
-     * @param dto
-     *            dto (required)
-     * @param progressListener
-     *            Progress listener
-     * @param progressRequestListener
-     *            Progress request listener
-     * @return Call to execute
-     * @throws ApiException
-     *             If fail to serialize the request body object
+     * @param _list list (required)
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      */
-    public com.squareup.okhttp.Call buscarSuspensionUsingPOSTCall(AbonadoServicioCCDTO dto,
-            final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
-            throws ApiException {
+    public void altaSuspensionUsingPOST_0(List<AbonadoServicioCCDTO> _list) throws ApiException {
+        altaSuspensionUsingPOST_0WithHttpInfo(_list);
+    }
+
+    /**
+     * altaSuspension
+     * 
+     * @param _list list (required)
+     * @return ApiResponse&lt;Void&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     */
+    public ApiResponse<Void> altaSuspensionUsingPOST_0WithHttpInfo(List<AbonadoServicioCCDTO> _list) throws ApiException {
+        com.squareup.okhttp.Call call = altaSuspensionUsingPOST_0ValidateBeforeCall(_list, null, null);
+        return apiClient.execute(call);
+    }
+
+    /**
+     * altaSuspension (asynchronously)
+     * 
+     * @param _list list (required)
+     * @param callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     */
+    public com.squareup.okhttp.Call altaSuspensionUsingPOST_0Async(List<AbonadoServicioCCDTO> _list, final ApiCallback<Void> callback) throws ApiException {
+
+        ProgressResponseBody.ProgressListener progressListener = null;
+        ProgressRequestBody.ProgressRequestListener progressRequestListener = null;
+
+        if (callback != null) {
+            progressListener = new ProgressResponseBody.ProgressListener() {
+                @Override
+                public void update(long bytesRead, long contentLength, boolean done) {
+                    callback.onDownloadProgress(bytesRead, contentLength, done);
+                }
+            };
+
+            progressRequestListener = new ProgressRequestBody.ProgressRequestListener() {
+                @Override
+                public void onRequestProgress(long bytesWritten, long contentLength, boolean done) {
+                    callback.onUploadProgress(bytesWritten, contentLength, done);
+                }
+            };
+        }
+
+        com.squareup.okhttp.Call call = altaSuspensionUsingPOST_0ValidateBeforeCall(_list, progressListener, progressRequestListener);
+        apiClient.executeAsync(call, callback);
+        return call;
+    }
+    /**
+     * Build call for buscarSuspensionUsingPOST
+     * @param dto dto (required)
+     * @param progressListener Progress listener
+     * @param progressRequestListener Progress request listener
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     */
+    public com.squareup.okhttp.Call buscarSuspensionUsingPOSTCall(AbonadoServicioCCDTO dto, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
         Object localVarPostBody = dto;
 
         // create path and map variables
@@ -470,39 +429,42 @@ public class ControllerCcAbonadoServicioApi {
 
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
-        final String[] localVarAccepts = { "*/*" };
+        final String[] localVarAccepts = {
+            "*/*"
+        };
         final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null)
-            localVarHeaderParams.put("Accept", localVarAccept);
+        if (localVarAccept != null) localVarHeaderParams.put("Accept", localVarAccept);
 
-        final String[] localVarContentTypes = { "application/json" };
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
         final String localVarContentType = apiClient.selectHeaderContentType(localVarContentTypes);
         localVarHeaderParams.put("Content-Type", localVarContentType);
 
-        if (progressListener != null) {
+        if(progressListener != null) {
             apiClient.getHttpClient().networkInterceptors().add(new com.squareup.okhttp.Interceptor() {
                 @Override
                 public com.squareup.okhttp.Response intercept(com.squareup.okhttp.Interceptor.Chain chain) throws IOException {
                     com.squareup.okhttp.Response originalResponse = chain.proceed(chain.request());
-                    return originalResponse.newBuilder().body(new ProgressResponseBody(originalResponse.body(), progressListener)).build();
+                    return originalResponse.newBuilder()
+                    .body(new ProgressResponseBody(originalResponse.body(), progressListener))
+                    .build();
                 }
             });
         }
 
         String[] localVarAuthNames = new String[] { "mykey" };
-        return apiClient.buildCall(localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams,
-                localVarFormParams, localVarAuthNames, progressRequestListener);
+        return apiClient.buildCall(localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarAuthNames, progressRequestListener);
     }
 
     @SuppressWarnings("rawtypes")
-    private com.squareup.okhttp.Call buscarSuspensionUsingPOSTValidateBeforeCall(AbonadoServicioCCDTO dto,
-            final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
-            throws ApiException {
-
+    private com.squareup.okhttp.Call buscarSuspensionUsingPOSTValidateBeforeCall(AbonadoServicioCCDTO dto, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
+        
         // verify the required parameter 'dto' is set
         if (dto == null) {
             throw new ApiException("Missing the required parameter 'dto' when calling buscarSuspensionUsingPOST(Async)");
         }
+        
 
         com.squareup.okhttp.Call call = buscarSuspensionUsingPOSTCall(dto, progressListener, progressRequestListener);
         return call;
@@ -512,11 +474,9 @@ public class ControllerCcAbonadoServicioApi {
     /**
      * buscarSuspension
      * 
-     * @param dto
-     *            dto (required)
+     * @param dto dto (required)
      * @return List&lt;AbonadoServicioCCDTO&gt;
-     * @throws ApiException
-     *             If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      */
     public List<AbonadoServicioCCDTO> buscarSuspensionUsingPOST(AbonadoServicioCCDTO dto) throws ApiException {
         ApiResponse<List<AbonadoServicioCCDTO>> resp = buscarSuspensionUsingPOSTWithHttpInfo(dto);
@@ -526,32 +486,25 @@ public class ControllerCcAbonadoServicioApi {
     /**
      * buscarSuspension
      * 
-     * @param dto
-     *            dto (required)
+     * @param dto dto (required)
      * @return ApiResponse&lt;List&lt;AbonadoServicioCCDTO&gt;&gt;
-     * @throws ApiException
-     *             If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      */
     public ApiResponse<List<AbonadoServicioCCDTO>> buscarSuspensionUsingPOSTWithHttpInfo(AbonadoServicioCCDTO dto) throws ApiException {
         com.squareup.okhttp.Call call = buscarSuspensionUsingPOSTValidateBeforeCall(dto, null, null);
-        Type localVarReturnType = new TypeToken<List<AbonadoServicioCCDTO>>() {
-        }.getType();
+        Type localVarReturnType = new TypeToken<List<AbonadoServicioCCDTO>>(){}.getType();
         return apiClient.execute(call, localVarReturnType);
     }
 
     /**
      * buscarSuspension (asynchronously)
      * 
-     * @param dto
-     *            dto (required)
-     * @param callback
-     *            The callback to be executed when the API call finishes
+     * @param dto dto (required)
+     * @param callback The callback to be executed when the API call finishes
      * @return The request call
-     * @throws ApiException
-     *             If fail to process the API call, e.g. serializing the request body object
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      */
-    public com.squareup.okhttp.Call buscarSuspensionUsingPOSTAsync(AbonadoServicioCCDTO dto, final ApiCallback<List<AbonadoServicioCCDTO>> callback)
-            throws ApiException {
+    public com.squareup.okhttp.Call buscarSuspensionUsingPOSTAsync(AbonadoServicioCCDTO dto, final ApiCallback<List<AbonadoServicioCCDTO>> callback) throws ApiException {
 
         ProgressResponseBody.ProgressListener progressListener = null;
         ProgressRequestBody.ProgressRequestListener progressRequestListener = null;
@@ -573,36 +526,26 @@ public class ControllerCcAbonadoServicioApi {
         }
 
         com.squareup.okhttp.Call call = buscarSuspensionUsingPOSTValidateBeforeCall(dto, progressListener, progressRequestListener);
-        Type localVarReturnType = new TypeToken<List<AbonadoServicioCCDTO>>() {
-        }.getType();
+        Type localVarReturnType = new TypeToken<List<AbonadoServicioCCDTO>>(){}.getType();
         apiClient.executeAsync(call, localVarReturnType, callback);
         return call;
     }
-
     /**
      * Build call for eliminarSuspensionUsingDELETE
-     * 
-     * @param codAbonado
-     *            codAbonado (required)
-     * @param codSec
-     *            codSec (required)
-     * @param progressListener
-     *            Progress listener
-     * @param progressRequestListener
-     *            Progress request listener
+     * @param codAbonado codAbonado (required)
+     * @param codSec codSec (required)
+     * @param progressListener Progress listener
+     * @param progressRequestListener Progress request listener
      * @return Call to execute
-     * @throws ApiException
-     *             If fail to serialize the request body object
+     * @throws ApiException If fail to serialize the request body object
      */
-    public com.squareup.okhttp.Call eliminarSuspensionUsingDELETECall(Long codAbonado, Long codSec,
-            final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
-            throws ApiException {
+    public com.squareup.okhttp.Call eliminarSuspensionUsingDELETECall(Long codAbonado, Long codSec, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
         Object localVarPostBody = null;
 
         // create path and map variables
         String localVarPath = "/app/cc/abonado-servicio/suspension/{codAbonado}/{codSec}"
-                .replaceAll("\\{" + "codAbonado" + "\\}", apiClient.escapeString(codAbonado.toString()))
-                .replaceAll("\\{" + "codSec" + "\\}", apiClient.escapeString(codSec.toString()));
+            .replaceAll("\\{" + "codAbonado" + "\\}", apiClient.escapeString(codAbonado.toString()))
+            .replaceAll("\\{" + "codSec" + "\\}", apiClient.escapeString(codSec.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -611,46 +554,47 @@ public class ControllerCcAbonadoServicioApi {
 
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
-        final String[] localVarAccepts = { "*/*" };
+        final String[] localVarAccepts = {
+            "*/*"
+        };
         final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null)
-            localVarHeaderParams.put("Accept", localVarAccept);
+        if (localVarAccept != null) localVarHeaderParams.put("Accept", localVarAccept);
 
         final String[] localVarContentTypes = {
-
+            
         };
         final String localVarContentType = apiClient.selectHeaderContentType(localVarContentTypes);
         localVarHeaderParams.put("Content-Type", localVarContentType);
 
-        if (progressListener != null) {
+        if(progressListener != null) {
             apiClient.getHttpClient().networkInterceptors().add(new com.squareup.okhttp.Interceptor() {
                 @Override
                 public com.squareup.okhttp.Response intercept(com.squareup.okhttp.Interceptor.Chain chain) throws IOException {
                     com.squareup.okhttp.Response originalResponse = chain.proceed(chain.request());
-                    return originalResponse.newBuilder().body(new ProgressResponseBody(originalResponse.body(), progressListener)).build();
+                    return originalResponse.newBuilder()
+                    .body(new ProgressResponseBody(originalResponse.body(), progressListener))
+                    .build();
                 }
             });
         }
 
         String[] localVarAuthNames = new String[] { "mykey" };
-        return apiClient.buildCall(localVarPath, "DELETE", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams,
-                localVarFormParams, localVarAuthNames, progressRequestListener);
+        return apiClient.buildCall(localVarPath, "DELETE", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarAuthNames, progressRequestListener);
     }
 
     @SuppressWarnings("rawtypes")
-    private com.squareup.okhttp.Call eliminarSuspensionUsingDELETEValidateBeforeCall(Long codAbonado, Long codSec,
-            final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
-            throws ApiException {
-
+    private com.squareup.okhttp.Call eliminarSuspensionUsingDELETEValidateBeforeCall(Long codAbonado, Long codSec, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
+        
         // verify the required parameter 'codAbonado' is set
         if (codAbonado == null) {
             throw new ApiException("Missing the required parameter 'codAbonado' when calling eliminarSuspensionUsingDELETE(Async)");
         }
-
+        
         // verify the required parameter 'codSec' is set
         if (codSec == null) {
             throw new ApiException("Missing the required parameter 'codSec' when calling eliminarSuspensionUsingDELETE(Async)");
         }
+        
 
         com.squareup.okhttp.Call call = eliminarSuspensionUsingDELETECall(codAbonado, codSec, progressListener, progressRequestListener);
         return call;
@@ -660,12 +604,9 @@ public class ControllerCcAbonadoServicioApi {
     /**
      * eliminarSuspension
      * 
-     * @param codAbonado
-     *            codAbonado (required)
-     * @param codSec
-     *            codSec (required)
-     * @throws ApiException
-     *             If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @param codAbonado codAbonado (required)
+     * @param codSec codSec (required)
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      */
     public void eliminarSuspensionUsingDELETE(Long codAbonado, Long codSec) throws ApiException {
         eliminarSuspensionUsingDELETEWithHttpInfo(codAbonado, codSec);
@@ -674,13 +615,10 @@ public class ControllerCcAbonadoServicioApi {
     /**
      * eliminarSuspension
      * 
-     * @param codAbonado
-     *            codAbonado (required)
-     * @param codSec
-     *            codSec (required)
+     * @param codAbonado codAbonado (required)
+     * @param codSec codSec (required)
      * @return ApiResponse&lt;Void&gt;
-     * @throws ApiException
-     *             If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      */
     public ApiResponse<Void> eliminarSuspensionUsingDELETEWithHttpInfo(Long codAbonado, Long codSec) throws ApiException {
         com.squareup.okhttp.Call call = eliminarSuspensionUsingDELETEValidateBeforeCall(codAbonado, codSec, null, null);
@@ -690,18 +628,13 @@ public class ControllerCcAbonadoServicioApi {
     /**
      * eliminarSuspension (asynchronously)
      * 
-     * @param codAbonado
-     *            codAbonado (required)
-     * @param codSec
-     *            codSec (required)
-     * @param callback
-     *            The callback to be executed when the API call finishes
+     * @param codAbonado codAbonado (required)
+     * @param codSec codSec (required)
+     * @param callback The callback to be executed when the API call finishes
      * @return The request call
-     * @throws ApiException
-     *             If fail to process the API call, e.g. serializing the request body object
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      */
-    public com.squareup.okhttp.Call eliminarSuspensionUsingDELETEAsync(Long codAbonado, Long codSec, final ApiCallback<Void> callback)
-            throws ApiException {
+    public com.squareup.okhttp.Call eliminarSuspensionUsingDELETEAsync(Long codAbonado, Long codSec, final ApiCallback<Void> callback) throws ApiException {
 
         ProgressResponseBody.ProgressListener progressListener = null;
         ProgressRequestBody.ProgressRequestListener progressRequestListener = null;
@@ -722,36 +655,26 @@ public class ControllerCcAbonadoServicioApi {
             };
         }
 
-        com.squareup.okhttp.Call call = eliminarSuspensionUsingDELETEValidateBeforeCall(codAbonado, codSec, progressListener,
-                progressRequestListener);
+        com.squareup.okhttp.Call call = eliminarSuspensionUsingDELETEValidateBeforeCall(codAbonado, codSec, progressListener, progressRequestListener);
         apiClient.executeAsync(call, callback);
         return call;
     }
-
     /**
      * Build call for obtenerCiclosPendientesUsingGET
-     * 
-     * @param codAbonado
-     *            codAbonado (required)
-     * @param codServicio
-     *            codServicio (required)
-     * @param progressListener
-     *            Progress listener
-     * @param progressRequestListener
-     *            Progress request listener
+     * @param codAbonado codAbonado (required)
+     * @param codServicio codServicio (required)
+     * @param progressListener Progress listener
+     * @param progressRequestListener Progress request listener
      * @return Call to execute
-     * @throws ApiException
-     *             If fail to serialize the request body object
+     * @throws ApiException If fail to serialize the request body object
      */
-    public com.squareup.okhttp.Call obtenerCiclosPendientesUsingGETCall(Long codAbonado, Long codServicio,
-            final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
-            throws ApiException {
+    public com.squareup.okhttp.Call obtenerCiclosPendientesUsingGETCall(Long codAbonado, Long codServicio, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
         Object localVarPostBody = null;
 
         // create path and map variables
         String localVarPath = "/app/cc/abonado-servicio/ciclos-pendientes/{codAbonado}/{codServicio}"
-                .replaceAll("\\{" + "codAbonado" + "\\}", apiClient.escapeString(codAbonado.toString()))
-                .replaceAll("\\{" + "codServicio" + "\\}", apiClient.escapeString(codServicio.toString()));
+            .replaceAll("\\{" + "codAbonado" + "\\}", apiClient.escapeString(codAbonado.toString()))
+            .replaceAll("\\{" + "codServicio" + "\\}", apiClient.escapeString(codServicio.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -760,46 +683,47 @@ public class ControllerCcAbonadoServicioApi {
 
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
-        final String[] localVarAccepts = { "*/*" };
+        final String[] localVarAccepts = {
+            "*/*"
+        };
         final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null)
-            localVarHeaderParams.put("Accept", localVarAccept);
+        if (localVarAccept != null) localVarHeaderParams.put("Accept", localVarAccept);
 
         final String[] localVarContentTypes = {
-
+            
         };
         final String localVarContentType = apiClient.selectHeaderContentType(localVarContentTypes);
         localVarHeaderParams.put("Content-Type", localVarContentType);
 
-        if (progressListener != null) {
+        if(progressListener != null) {
             apiClient.getHttpClient().networkInterceptors().add(new com.squareup.okhttp.Interceptor() {
                 @Override
                 public com.squareup.okhttp.Response intercept(com.squareup.okhttp.Interceptor.Chain chain) throws IOException {
                     com.squareup.okhttp.Response originalResponse = chain.proceed(chain.request());
-                    return originalResponse.newBuilder().body(new ProgressResponseBody(originalResponse.body(), progressListener)).build();
+                    return originalResponse.newBuilder()
+                    .body(new ProgressResponseBody(originalResponse.body(), progressListener))
+                    .build();
                 }
             });
         }
 
         String[] localVarAuthNames = new String[] { "mykey" };
-        return apiClient.buildCall(localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams,
-                localVarFormParams, localVarAuthNames, progressRequestListener);
+        return apiClient.buildCall(localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarAuthNames, progressRequestListener);
     }
 
     @SuppressWarnings("rawtypes")
-    private com.squareup.okhttp.Call obtenerCiclosPendientesUsingGETValidateBeforeCall(Long codAbonado, Long codServicio,
-            final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
-            throws ApiException {
-
+    private com.squareup.okhttp.Call obtenerCiclosPendientesUsingGETValidateBeforeCall(Long codAbonado, Long codServicio, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
+        
         // verify the required parameter 'codAbonado' is set
         if (codAbonado == null) {
             throw new ApiException("Missing the required parameter 'codAbonado' when calling obtenerCiclosPendientesUsingGET(Async)");
         }
-
+        
         // verify the required parameter 'codServicio' is set
         if (codServicio == null) {
             throw new ApiException("Missing the required parameter 'codServicio' when calling obtenerCiclosPendientesUsingGET(Async)");
         }
+        
 
         com.squareup.okhttp.Call call = obtenerCiclosPendientesUsingGETCall(codAbonado, codServicio, progressListener, progressRequestListener);
         return call;
@@ -809,13 +733,10 @@ public class ControllerCcAbonadoServicioApi {
     /**
      * obtenerCiclosPendientes
      * 
-     * @param codAbonado
-     *            codAbonado (required)
-     * @param codServicio
-     *            codServicio (required)
+     * @param codAbonado codAbonado (required)
+     * @param codServicio codServicio (required)
      * @return Long
-     * @throws ApiException
-     *             If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      */
     public Long obtenerCiclosPendientesUsingGET(Long codAbonado, Long codServicio) throws ApiException {
         ApiResponse<Long> resp = obtenerCiclosPendientesUsingGETWithHttpInfo(codAbonado, codServicio);
@@ -825,36 +746,27 @@ public class ControllerCcAbonadoServicioApi {
     /**
      * obtenerCiclosPendientes
      * 
-     * @param codAbonado
-     *            codAbonado (required)
-     * @param codServicio
-     *            codServicio (required)
+     * @param codAbonado codAbonado (required)
+     * @param codServicio codServicio (required)
      * @return ApiResponse&lt;Long&gt;
-     * @throws ApiException
-     *             If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      */
     public ApiResponse<Long> obtenerCiclosPendientesUsingGETWithHttpInfo(Long codAbonado, Long codServicio) throws ApiException {
         com.squareup.okhttp.Call call = obtenerCiclosPendientesUsingGETValidateBeforeCall(codAbonado, codServicio, null, null);
-        Type localVarReturnType = new TypeToken<Long>() {
-        }.getType();
+        Type localVarReturnType = new TypeToken<Long>(){}.getType();
         return apiClient.execute(call, localVarReturnType);
     }
 
     /**
      * obtenerCiclosPendientes (asynchronously)
      * 
-     * @param codAbonado
-     *            codAbonado (required)
-     * @param codServicio
-     *            codServicio (required)
-     * @param callback
-     *            The callback to be executed when the API call finishes
+     * @param codAbonado codAbonado (required)
+     * @param codServicio codServicio (required)
+     * @param callback The callback to be executed when the API call finishes
      * @return The request call
-     * @throws ApiException
-     *             If fail to process the API call, e.g. serializing the request body object
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      */
-    public com.squareup.okhttp.Call obtenerCiclosPendientesUsingGETAsync(Long codAbonado, Long codServicio, final ApiCallback<Long> callback)
-            throws ApiException {
+    public com.squareup.okhttp.Call obtenerCiclosPendientesUsingGETAsync(Long codAbonado, Long codServicio, final ApiCallback<Long> callback) throws ApiException {
 
         ProgressResponseBody.ProgressListener progressListener = null;
         ProgressRequestBody.ProgressRequestListener progressRequestListener = null;
@@ -875,41 +787,29 @@ public class ControllerCcAbonadoServicioApi {
             };
         }
 
-        com.squareup.okhttp.Call call = obtenerCiclosPendientesUsingGETValidateBeforeCall(codAbonado, codServicio, progressListener,
-                progressRequestListener);
-        Type localVarReturnType = new TypeToken<Long>() {
-        }.getType();
+        com.squareup.okhttp.Call call = obtenerCiclosPendientesUsingGETValidateBeforeCall(codAbonado, codServicio, progressListener, progressRequestListener);
+        Type localVarReturnType = new TypeToken<Long>(){}.getType();
         apiClient.executeAsync(call, localVarReturnType, callback);
         return call;
     }
-
     /**
-     * Build call for obtenerPorIDUsingGET6
-     * 
-     * @param abonado
-     *            abonado (required)
-     * @param servicio
-     *            servicio (required)
-     * @param sec
-     *            sec (required)
-     * @param progressListener
-     *            Progress listener
-     * @param progressRequestListener
-     *            Progress request listener
+     * Build call for obtenerPorIDUsingGET
+     * @param abonado abonado (required)
+     * @param sec sec (required)
+     * @param servicio servicio (required)
+     * @param progressListener Progress listener
+     * @param progressRequestListener Progress request listener
      * @return Call to execute
-     * @throws ApiException
-     *             If fail to serialize the request body object
+     * @throws ApiException If fail to serialize the request body object
      */
-    public com.squareup.okhttp.Call obtenerPorIDUsingGET6Call(Long abonado, Long servicio, Long sec,
-            final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
-            throws ApiException {
+    public com.squareup.okhttp.Call obtenerPorIDUsingGETCall(Long abonado, Long sec, Long servicio, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
         Object localVarPostBody = null;
 
         // create path and map variables
         String localVarPath = "/app/cc/abonado-servicio/{abonado}/{servicio}/{sec}"
-                .replaceAll("\\{" + "abonado" + "\\}", apiClient.escapeString(abonado.toString()))
-                .replaceAll("\\{" + "servicio" + "\\}", apiClient.escapeString(servicio.toString()))
-                .replaceAll("\\{" + "sec" + "\\}", apiClient.escapeString(sec.toString()));
+            .replaceAll("\\{" + "abonado" + "\\}", apiClient.escapeString(abonado.toString()))
+            .replaceAll("\\{" + "sec" + "\\}", apiClient.escapeString(sec.toString()))
+            .replaceAll("\\{" + "servicio" + "\\}", apiClient.escapeString(servicio.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -918,53 +818,54 @@ public class ControllerCcAbonadoServicioApi {
 
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
-        final String[] localVarAccepts = { "*/*" };
+        final String[] localVarAccepts = {
+            "*/*"
+        };
         final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null)
-            localVarHeaderParams.put("Accept", localVarAccept);
+        if (localVarAccept != null) localVarHeaderParams.put("Accept", localVarAccept);
 
         final String[] localVarContentTypes = {
-
+            
         };
         final String localVarContentType = apiClient.selectHeaderContentType(localVarContentTypes);
         localVarHeaderParams.put("Content-Type", localVarContentType);
 
-        if (progressListener != null) {
+        if(progressListener != null) {
             apiClient.getHttpClient().networkInterceptors().add(new com.squareup.okhttp.Interceptor() {
                 @Override
                 public com.squareup.okhttp.Response intercept(com.squareup.okhttp.Interceptor.Chain chain) throws IOException {
                     com.squareup.okhttp.Response originalResponse = chain.proceed(chain.request());
-                    return originalResponse.newBuilder().body(new ProgressResponseBody(originalResponse.body(), progressListener)).build();
+                    return originalResponse.newBuilder()
+                    .body(new ProgressResponseBody(originalResponse.body(), progressListener))
+                    .build();
                 }
             });
         }
 
         String[] localVarAuthNames = new String[] { "mykey" };
-        return apiClient.buildCall(localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams,
-                localVarFormParams, localVarAuthNames, progressRequestListener);
+        return apiClient.buildCall(localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarAuthNames, progressRequestListener);
     }
 
     @SuppressWarnings("rawtypes")
-    private com.squareup.okhttp.Call obtenerPorIDUsingGET6ValidateBeforeCall(Long abonado, Long servicio, Long sec,
-            final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
-            throws ApiException {
-
+    private com.squareup.okhttp.Call obtenerPorIDUsingGETValidateBeforeCall(Long abonado, Long sec, Long servicio, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
+        
         // verify the required parameter 'abonado' is set
         if (abonado == null) {
-            throw new ApiException("Missing the required parameter 'abonado' when calling obtenerPorIDUsingGET6(Async)");
+            throw new ApiException("Missing the required parameter 'abonado' when calling obtenerPorIDUsingGET(Async)");
         }
-
-        // verify the required parameter 'servicio' is set
-        if (servicio == null) {
-            throw new ApiException("Missing the required parameter 'servicio' when calling obtenerPorIDUsingGET6(Async)");
-        }
-
+        
         // verify the required parameter 'sec' is set
         if (sec == null) {
-            throw new ApiException("Missing the required parameter 'sec' when calling obtenerPorIDUsingGET6(Async)");
+            throw new ApiException("Missing the required parameter 'sec' when calling obtenerPorIDUsingGET(Async)");
         }
+        
+        // verify the required parameter 'servicio' is set
+        if (servicio == null) {
+            throw new ApiException("Missing the required parameter 'servicio' when calling obtenerPorIDUsingGET(Async)");
+        }
+        
 
-        com.squareup.okhttp.Call call = obtenerPorIDUsingGET6Call(abonado, servicio, sec, progressListener, progressRequestListener);
+        com.squareup.okhttp.Call call = obtenerPorIDUsingGETCall(abonado, sec, servicio, progressListener, progressRequestListener);
         return call;
 
     }
@@ -972,58 +873,43 @@ public class ControllerCcAbonadoServicioApi {
     /**
      * obtenerPorID
      * 
-     * @param abonado
-     *            abonado (required)
-     * @param servicio
-     *            servicio (required)
-     * @param sec
-     *            sec (required)
+     * @param abonado abonado (required)
+     * @param sec sec (required)
+     * @param servicio servicio (required)
      * @return AbonadoServicioCCDTO
-     * @throws ApiException
-     *             If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      */
-    public AbonadoServicioCCDTO obtenerPorIDUsingGET6(Long abonado, Long servicio, Long sec) throws ApiException {
-        ApiResponse<AbonadoServicioCCDTO> resp = obtenerPorIDUsingGET6WithHttpInfo(abonado, servicio, sec);
+    public AbonadoServicioCCDTO obtenerPorIDUsingGET(Long abonado, Long sec, Long servicio) throws ApiException {
+        ApiResponse<AbonadoServicioCCDTO> resp = obtenerPorIDUsingGETWithHttpInfo(abonado, sec, servicio);
         return resp.getData();
     }
 
     /**
      * obtenerPorID
      * 
-     * @param abonado
-     *            abonado (required)
-     * @param servicio
-     *            servicio (required)
-     * @param sec
-     *            sec (required)
+     * @param abonado abonado (required)
+     * @param sec sec (required)
+     * @param servicio servicio (required)
      * @return ApiResponse&lt;AbonadoServicioCCDTO&gt;
-     * @throws ApiException
-     *             If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      */
-    public ApiResponse<AbonadoServicioCCDTO> obtenerPorIDUsingGET6WithHttpInfo(Long abonado, Long servicio, Long sec) throws ApiException {
-        com.squareup.okhttp.Call call = obtenerPorIDUsingGET6ValidateBeforeCall(abonado, servicio, sec, null, null);
-        Type localVarReturnType = new TypeToken<AbonadoServicioCCDTO>() {
-        }.getType();
+    public ApiResponse<AbonadoServicioCCDTO> obtenerPorIDUsingGETWithHttpInfo(Long abonado, Long sec, Long servicio) throws ApiException {
+        com.squareup.okhttp.Call call = obtenerPorIDUsingGETValidateBeforeCall(abonado, sec, servicio, null, null);
+        Type localVarReturnType = new TypeToken<AbonadoServicioCCDTO>(){}.getType();
         return apiClient.execute(call, localVarReturnType);
     }
 
     /**
      * obtenerPorID (asynchronously)
      * 
-     * @param abonado
-     *            abonado (required)
-     * @param servicio
-     *            servicio (required)
-     * @param sec
-     *            sec (required)
-     * @param callback
-     *            The callback to be executed when the API call finishes
+     * @param abonado abonado (required)
+     * @param sec sec (required)
+     * @param servicio servicio (required)
+     * @param callback The callback to be executed when the API call finishes
      * @return The request call
-     * @throws ApiException
-     *             If fail to process the API call, e.g. serializing the request body object
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      */
-    public com.squareup.okhttp.Call obtenerPorIDUsingGET6Async(Long abonado, Long servicio, Long sec,
-            final ApiCallback<AbonadoServicioCCDTO> callback) throws ApiException {
+    public com.squareup.okhttp.Call obtenerPorIDUsingGETAsync(Long abonado, Long sec, Long servicio, final ApiCallback<AbonadoServicioCCDTO> callback) throws ApiException {
 
         ProgressResponseBody.ProgressListener progressListener = null;
         ProgressRequestBody.ProgressRequestListener progressRequestListener = null;
@@ -1044,34 +930,25 @@ public class ControllerCcAbonadoServicioApi {
             };
         }
 
-        com.squareup.okhttp.Call call = obtenerPorIDUsingGET6ValidateBeforeCall(abonado, servicio, sec, progressListener, progressRequestListener);
-        Type localVarReturnType = new TypeToken<AbonadoServicioCCDTO>() {
-        }.getType();
+        com.squareup.okhttp.Call call = obtenerPorIDUsingGETValidateBeforeCall(abonado, sec, servicio, progressListener, progressRequestListener);
+        Type localVarReturnType = new TypeToken<AbonadoServicioCCDTO>(){}.getType();
         apiClient.executeAsync(call, localVarReturnType, callback);
         return call;
     }
-
     /**
      * Build call for obtenerServiciosVigentesAbonadosUsingGET
-     * 
-     * @param codAbonado
-     *            codAbonado (required)
-     * @param progressListener
-     *            Progress listener
-     * @param progressRequestListener
-     *            Progress request listener
+     * @param codAbonado codAbonado (required)
+     * @param progressListener Progress listener
+     * @param progressRequestListener Progress request listener
      * @return Call to execute
-     * @throws ApiException
-     *             If fail to serialize the request body object
+     * @throws ApiException If fail to serialize the request body object
      */
-    public com.squareup.okhttp.Call obtenerServiciosVigentesAbonadosUsingGETCall(Long codAbonado,
-            final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
-            throws ApiException {
+    public com.squareup.okhttp.Call obtenerServiciosVigentesAbonadosUsingGETCall(Long codAbonado, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/app/cc/abonado-servicio/vigentes/{codAbonado}".replaceAll("\\{" + "codAbonado" + "\\}",
-                apiClient.escapeString(codAbonado.toString()));
+        String localVarPath = "/app/cc/abonado-servicio/vigentes/{codAbonado}"
+            .replaceAll("\\{" + "codAbonado" + "\\}", apiClient.escapeString(codAbonado.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -1080,41 +957,42 @@ public class ControllerCcAbonadoServicioApi {
 
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
-        final String[] localVarAccepts = { "*/*" };
+        final String[] localVarAccepts = {
+            "*/*"
+        };
         final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null)
-            localVarHeaderParams.put("Accept", localVarAccept);
+        if (localVarAccept != null) localVarHeaderParams.put("Accept", localVarAccept);
 
         final String[] localVarContentTypes = {
-
+            
         };
         final String localVarContentType = apiClient.selectHeaderContentType(localVarContentTypes);
         localVarHeaderParams.put("Content-Type", localVarContentType);
 
-        if (progressListener != null) {
+        if(progressListener != null) {
             apiClient.getHttpClient().networkInterceptors().add(new com.squareup.okhttp.Interceptor() {
                 @Override
                 public com.squareup.okhttp.Response intercept(com.squareup.okhttp.Interceptor.Chain chain) throws IOException {
                     com.squareup.okhttp.Response originalResponse = chain.proceed(chain.request());
-                    return originalResponse.newBuilder().body(new ProgressResponseBody(originalResponse.body(), progressListener)).build();
+                    return originalResponse.newBuilder()
+                    .body(new ProgressResponseBody(originalResponse.body(), progressListener))
+                    .build();
                 }
             });
         }
 
         String[] localVarAuthNames = new String[] { "mykey" };
-        return apiClient.buildCall(localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams,
-                localVarFormParams, localVarAuthNames, progressRequestListener);
+        return apiClient.buildCall(localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarAuthNames, progressRequestListener);
     }
 
     @SuppressWarnings("rawtypes")
-    private com.squareup.okhttp.Call obtenerServiciosVigentesAbonadosUsingGETValidateBeforeCall(Long codAbonado,
-            final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
-            throws ApiException {
-
+    private com.squareup.okhttp.Call obtenerServiciosVigentesAbonadosUsingGETValidateBeforeCall(Long codAbonado, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
+        
         // verify the required parameter 'codAbonado' is set
         if (codAbonado == null) {
             throw new ApiException("Missing the required parameter 'codAbonado' when calling obtenerServiciosVigentesAbonadosUsingGET(Async)");
         }
+        
 
         com.squareup.okhttp.Call call = obtenerServiciosVigentesAbonadosUsingGETCall(codAbonado, progressListener, progressRequestListener);
         return call;
@@ -1124,11 +1002,9 @@ public class ControllerCcAbonadoServicioApi {
     /**
      * obtenerServiciosVigentesAbonados
      * 
-     * @param codAbonado
-     *            codAbonado (required)
+     * @param codAbonado codAbonado (required)
      * @return List&lt;AbonadoServicioCCDTO&gt;
-     * @throws ApiException
-     *             If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      */
     public List<AbonadoServicioCCDTO> obtenerServiciosVigentesAbonadosUsingGET(Long codAbonado) throws ApiException {
         ApiResponse<List<AbonadoServicioCCDTO>> resp = obtenerServiciosVigentesAbonadosUsingGETWithHttpInfo(codAbonado);
@@ -1138,32 +1014,25 @@ public class ControllerCcAbonadoServicioApi {
     /**
      * obtenerServiciosVigentesAbonados
      * 
-     * @param codAbonado
-     *            codAbonado (required)
+     * @param codAbonado codAbonado (required)
      * @return ApiResponse&lt;List&lt;AbonadoServicioCCDTO&gt;&gt;
-     * @throws ApiException
-     *             If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      */
     public ApiResponse<List<AbonadoServicioCCDTO>> obtenerServiciosVigentesAbonadosUsingGETWithHttpInfo(Long codAbonado) throws ApiException {
         com.squareup.okhttp.Call call = obtenerServiciosVigentesAbonadosUsingGETValidateBeforeCall(codAbonado, null, null);
-        Type localVarReturnType = new TypeToken<List<AbonadoServicioCCDTO>>() {
-        }.getType();
+        Type localVarReturnType = new TypeToken<List<AbonadoServicioCCDTO>>(){}.getType();
         return apiClient.execute(call, localVarReturnType);
     }
 
     /**
      * obtenerServiciosVigentesAbonados (asynchronously)
      * 
-     * @param codAbonado
-     *            codAbonado (required)
-     * @param callback
-     *            The callback to be executed when the API call finishes
+     * @param codAbonado codAbonado (required)
+     * @param callback The callback to be executed when the API call finishes
      * @return The request call
-     * @throws ApiException
-     *             If fail to process the API call, e.g. serializing the request body object
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      */
-    public com.squareup.okhttp.Call obtenerServiciosVigentesAbonadosUsingGETAsync(Long codAbonado,
-            final ApiCallback<List<AbonadoServicioCCDTO>> callback) throws ApiException {
+    public com.squareup.okhttp.Call obtenerServiciosVigentesAbonadosUsingGETAsync(Long codAbonado, final ApiCallback<List<AbonadoServicioCCDTO>> callback) throws ApiException {
 
         ProgressResponseBody.ProgressListener progressListener = null;
         ProgressRequestBody.ProgressRequestListener progressRequestListener = null;
@@ -1184,34 +1053,25 @@ public class ControllerCcAbonadoServicioApi {
             };
         }
 
-        com.squareup.okhttp.Call call = obtenerServiciosVigentesAbonadosUsingGETValidateBeforeCall(codAbonado, progressListener,
-                progressRequestListener);
-        Type localVarReturnType = new TypeToken<List<AbonadoServicioCCDTO>>() {
-        }.getType();
+        com.squareup.okhttp.Call call = obtenerServiciosVigentesAbonadosUsingGETValidateBeforeCall(codAbonado, progressListener, progressRequestListener);
+        Type localVarReturnType = new TypeToken<List<AbonadoServicioCCDTO>>(){}.getType();
         apiClient.executeAsync(call, localVarReturnType, callback);
         return call;
     }
-
     /**
      * Build call for obtenerTodosPorAbonadoUsingGET
-     * 
-     * @param codAbonado
-     *            codAbonado (required)
-     * @param progressListener
-     *            Progress listener
-     * @param progressRequestListener
-     *            Progress request listener
+     * @param codAbonado codAbonado (required)
+     * @param progressListener Progress listener
+     * @param progressRequestListener Progress request listener
      * @return Call to execute
-     * @throws ApiException
-     *             If fail to serialize the request body object
+     * @throws ApiException If fail to serialize the request body object
      */
-    public com.squareup.okhttp.Call obtenerTodosPorAbonadoUsingGETCall(Long codAbonado, final ProgressResponseBody.ProgressListener progressListener,
-            final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
+    public com.squareup.okhttp.Call obtenerTodosPorAbonadoUsingGETCall(Long codAbonado, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/app/cc/abonado-servicio/todos/{codAbonado}".replaceAll("\\{" + "codAbonado" + "\\}",
-                apiClient.escapeString(codAbonado.toString()));
+        String localVarPath = "/app/cc/abonado-servicio/todos/{codAbonado}"
+            .replaceAll("\\{" + "codAbonado" + "\\}", apiClient.escapeString(codAbonado.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -1220,41 +1080,42 @@ public class ControllerCcAbonadoServicioApi {
 
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
-        final String[] localVarAccepts = { "*/*" };
+        final String[] localVarAccepts = {
+            "*/*"
+        };
         final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null)
-            localVarHeaderParams.put("Accept", localVarAccept);
+        if (localVarAccept != null) localVarHeaderParams.put("Accept", localVarAccept);
 
         final String[] localVarContentTypes = {
-
+            
         };
         final String localVarContentType = apiClient.selectHeaderContentType(localVarContentTypes);
         localVarHeaderParams.put("Content-Type", localVarContentType);
 
-        if (progressListener != null) {
+        if(progressListener != null) {
             apiClient.getHttpClient().networkInterceptors().add(new com.squareup.okhttp.Interceptor() {
                 @Override
                 public com.squareup.okhttp.Response intercept(com.squareup.okhttp.Interceptor.Chain chain) throws IOException {
                     com.squareup.okhttp.Response originalResponse = chain.proceed(chain.request());
-                    return originalResponse.newBuilder().body(new ProgressResponseBody(originalResponse.body(), progressListener)).build();
+                    return originalResponse.newBuilder()
+                    .body(new ProgressResponseBody(originalResponse.body(), progressListener))
+                    .build();
                 }
             });
         }
 
         String[] localVarAuthNames = new String[] { "mykey" };
-        return apiClient.buildCall(localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams,
-                localVarFormParams, localVarAuthNames, progressRequestListener);
+        return apiClient.buildCall(localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarAuthNames, progressRequestListener);
     }
 
     @SuppressWarnings("rawtypes")
-    private com.squareup.okhttp.Call obtenerTodosPorAbonadoUsingGETValidateBeforeCall(Long codAbonado,
-            final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
-            throws ApiException {
-
+    private com.squareup.okhttp.Call obtenerTodosPorAbonadoUsingGETValidateBeforeCall(Long codAbonado, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
+        
         // verify the required parameter 'codAbonado' is set
         if (codAbonado == null) {
             throw new ApiException("Missing the required parameter 'codAbonado' when calling obtenerTodosPorAbonadoUsingGET(Async)");
         }
+        
 
         com.squareup.okhttp.Call call = obtenerTodosPorAbonadoUsingGETCall(codAbonado, progressListener, progressRequestListener);
         return call;
@@ -1264,11 +1125,9 @@ public class ControllerCcAbonadoServicioApi {
     /**
      * obtenerTodosPorAbonado
      * 
-     * @param codAbonado
-     *            codAbonado (required)
+     * @param codAbonado codAbonado (required)
      * @return List&lt;AbonadoServicioCCDTO&gt;
-     * @throws ApiException
-     *             If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      */
     public List<AbonadoServicioCCDTO> obtenerTodosPorAbonadoUsingGET(Long codAbonado) throws ApiException {
         ApiResponse<List<AbonadoServicioCCDTO>> resp = obtenerTodosPorAbonadoUsingGETWithHttpInfo(codAbonado);
@@ -1278,32 +1137,25 @@ public class ControllerCcAbonadoServicioApi {
     /**
      * obtenerTodosPorAbonado
      * 
-     * @param codAbonado
-     *            codAbonado (required)
+     * @param codAbonado codAbonado (required)
      * @return ApiResponse&lt;List&lt;AbonadoServicioCCDTO&gt;&gt;
-     * @throws ApiException
-     *             If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      */
     public ApiResponse<List<AbonadoServicioCCDTO>> obtenerTodosPorAbonadoUsingGETWithHttpInfo(Long codAbonado) throws ApiException {
         com.squareup.okhttp.Call call = obtenerTodosPorAbonadoUsingGETValidateBeforeCall(codAbonado, null, null);
-        Type localVarReturnType = new TypeToken<List<AbonadoServicioCCDTO>>() {
-        }.getType();
+        Type localVarReturnType = new TypeToken<List<AbonadoServicioCCDTO>>(){}.getType();
         return apiClient.execute(call, localVarReturnType);
     }
 
     /**
      * obtenerTodosPorAbonado (asynchronously)
      * 
-     * @param codAbonado
-     *            codAbonado (required)
-     * @param callback
-     *            The callback to be executed when the API call finishes
+     * @param codAbonado codAbonado (required)
+     * @param callback The callback to be executed when the API call finishes
      * @return The request call
-     * @throws ApiException
-     *             If fail to process the API call, e.g. serializing the request body object
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      */
-    public com.squareup.okhttp.Call obtenerTodosPorAbonadoUsingGETAsync(Long codAbonado, final ApiCallback<List<AbonadoServicioCCDTO>> callback)
-            throws ApiException {
+    public com.squareup.okhttp.Call obtenerTodosPorAbonadoUsingGETAsync(Long codAbonado, final ApiCallback<List<AbonadoServicioCCDTO>> callback) throws ApiException {
 
         ProgressResponseBody.ProgressListener progressListener = null;
         ProgressRequestBody.ProgressRequestListener progressRequestListener = null;
@@ -1325,25 +1177,18 @@ public class ControllerCcAbonadoServicioApi {
         }
 
         com.squareup.okhttp.Call call = obtenerTodosPorAbonadoUsingGETValidateBeforeCall(codAbonado, progressListener, progressRequestListener);
-        Type localVarReturnType = new TypeToken<List<AbonadoServicioCCDTO>>() {
-        }.getType();
+        Type localVarReturnType = new TypeToken<List<AbonadoServicioCCDTO>>(){}.getType();
         apiClient.executeAsync(call, localVarReturnType, callback);
         return call;
     }
-
     /**
-     * Build call for obtenerTodosUsingGET4
-     * 
-     * @param progressListener
-     *            Progress listener
-     * @param progressRequestListener
-     *            Progress request listener
+     * Build call for obtenerTodosUsingGET
+     * @param progressListener Progress listener
+     * @param progressRequestListener Progress request listener
      * @return Call to execute
-     * @throws ApiException
-     *             If fail to serialize the request body object
+     * @throws ApiException If fail to serialize the request body object
      */
-    public com.squareup.okhttp.Call obtenerTodosUsingGET4Call(final ProgressResponseBody.ProgressListener progressListener,
-            final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
+    public com.squareup.okhttp.Call obtenerTodosUsingGETCall(final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
         Object localVarPostBody = null;
 
         // create path and map variables
@@ -1356,37 +1201,39 @@ public class ControllerCcAbonadoServicioApi {
 
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
-        final String[] localVarAccepts = { "*/*" };
+        final String[] localVarAccepts = {
+            "*/*"
+        };
         final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null)
-            localVarHeaderParams.put("Accept", localVarAccept);
+        if (localVarAccept != null) localVarHeaderParams.put("Accept", localVarAccept);
 
         final String[] localVarContentTypes = {
-
+            
         };
         final String localVarContentType = apiClient.selectHeaderContentType(localVarContentTypes);
         localVarHeaderParams.put("Content-Type", localVarContentType);
 
-        if (progressListener != null) {
+        if(progressListener != null) {
             apiClient.getHttpClient().networkInterceptors().add(new com.squareup.okhttp.Interceptor() {
                 @Override
                 public com.squareup.okhttp.Response intercept(com.squareup.okhttp.Interceptor.Chain chain) throws IOException {
                     com.squareup.okhttp.Response originalResponse = chain.proceed(chain.request());
-                    return originalResponse.newBuilder().body(new ProgressResponseBody(originalResponse.body(), progressListener)).build();
+                    return originalResponse.newBuilder()
+                    .body(new ProgressResponseBody(originalResponse.body(), progressListener))
+                    .build();
                 }
             });
         }
 
         String[] localVarAuthNames = new String[] { "mykey" };
-        return apiClient.buildCall(localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams,
-                localVarFormParams, localVarAuthNames, progressRequestListener);
+        return apiClient.buildCall(localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarAuthNames, progressRequestListener);
     }
 
     @SuppressWarnings("rawtypes")
-    private com.squareup.okhttp.Call obtenerTodosUsingGET4ValidateBeforeCall(final ProgressResponseBody.ProgressListener progressListener,
-            final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
+    private com.squareup.okhttp.Call obtenerTodosUsingGETValidateBeforeCall(final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
+        
 
-        com.squareup.okhttp.Call call = obtenerTodosUsingGET4Call(progressListener, progressRequestListener);
+        com.squareup.okhttp.Call call = obtenerTodosUsingGETCall(progressListener, progressRequestListener);
         return call;
 
     }
@@ -1395,11 +1242,10 @@ public class ControllerCcAbonadoServicioApi {
      * obtenerTodos
      * 
      * @return List&lt;AbonadoServicioCCDTO&gt;
-     * @throws ApiException
-     *             If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      */
-    public List<AbonadoServicioCCDTO> obtenerTodosUsingGET4() throws ApiException {
-        ApiResponse<List<AbonadoServicioCCDTO>> resp = obtenerTodosUsingGET4WithHttpInfo();
+    public List<AbonadoServicioCCDTO> obtenerTodosUsingGET() throws ApiException {
+        ApiResponse<List<AbonadoServicioCCDTO>> resp = obtenerTodosUsingGETWithHttpInfo();
         return resp.getData();
     }
 
@@ -1407,26 +1253,22 @@ public class ControllerCcAbonadoServicioApi {
      * obtenerTodos
      * 
      * @return ApiResponse&lt;List&lt;AbonadoServicioCCDTO&gt;&gt;
-     * @throws ApiException
-     *             If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      */
-    public ApiResponse<List<AbonadoServicioCCDTO>> obtenerTodosUsingGET4WithHttpInfo() throws ApiException {
-        com.squareup.okhttp.Call call = obtenerTodosUsingGET4ValidateBeforeCall(null, null);
-        Type localVarReturnType = new TypeToken<List<AbonadoServicioCCDTO>>() {
-        }.getType();
+    public ApiResponse<List<AbonadoServicioCCDTO>> obtenerTodosUsingGETWithHttpInfo() throws ApiException {
+        com.squareup.okhttp.Call call = obtenerTodosUsingGETValidateBeforeCall(null, null);
+        Type localVarReturnType = new TypeToken<List<AbonadoServicioCCDTO>>(){}.getType();
         return apiClient.execute(call, localVarReturnType);
     }
 
     /**
      * obtenerTodos (asynchronously)
      * 
-     * @param callback
-     *            The callback to be executed when the API call finishes
+     * @param callback The callback to be executed when the API call finishes
      * @return The request call
-     * @throws ApiException
-     *             If fail to process the API call, e.g. serializing the request body object
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      */
-    public com.squareup.okhttp.Call obtenerTodosUsingGET4Async(final ApiCallback<List<AbonadoServicioCCDTO>> callback) throws ApiException {
+    public com.squareup.okhttp.Call obtenerTodosUsingGETAsync(final ApiCallback<List<AbonadoServicioCCDTO>> callback) throws ApiException {
 
         ProgressResponseBody.ProgressListener progressListener = null;
         ProgressRequestBody.ProgressRequestListener progressRequestListener = null;
@@ -1447,29 +1289,20 @@ public class ControllerCcAbonadoServicioApi {
             };
         }
 
-        com.squareup.okhttp.Call call = obtenerTodosUsingGET4ValidateBeforeCall(progressListener, progressRequestListener);
-        Type localVarReturnType = new TypeToken<List<AbonadoServicioCCDTO>>() {
-        }.getType();
+        com.squareup.okhttp.Call call = obtenerTodosUsingGETValidateBeforeCall(progressListener, progressRequestListener);
+        Type localVarReturnType = new TypeToken<List<AbonadoServicioCCDTO>>(){}.getType();
         apiClient.executeAsync(call, localVarReturnType, callback);
         return call;
     }
-
     /**
-     * Build call for searchUsingPOST5
-     * 
-     * @param abonadoServicioCCDTO
-     *            AbonadoServicioCCDTO (required)
-     * @param progressListener
-     *            Progress listener
-     * @param progressRequestListener
-     *            Progress request listener
+     * Build call for searchUsingPOST
+     * @param abonadoServicioCCDTO AbonadoServicioCCDTO (required)
+     * @param progressListener Progress listener
+     * @param progressRequestListener Progress request listener
      * @return Call to execute
-     * @throws ApiException
-     *             If fail to serialize the request body object
+     * @throws ApiException If fail to serialize the request body object
      */
-    public com.squareup.okhttp.Call searchUsingPOST5Call(AbonadoServicioCCDTO abonadoServicioCCDTO,
-            final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
-            throws ApiException {
+    public com.squareup.okhttp.Call searchUsingPOSTCall(AbonadoServicioCCDTO abonadoServicioCCDTO, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
         Object localVarPostBody = abonadoServicioCCDTO;
 
         // create path and map variables
@@ -1482,41 +1315,44 @@ public class ControllerCcAbonadoServicioApi {
 
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
-        final String[] localVarAccepts = { "*/*" };
+        final String[] localVarAccepts = {
+            "*/*"
+        };
         final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null)
-            localVarHeaderParams.put("Accept", localVarAccept);
+        if (localVarAccept != null) localVarHeaderParams.put("Accept", localVarAccept);
 
-        final String[] localVarContentTypes = { "application/json" };
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
         final String localVarContentType = apiClient.selectHeaderContentType(localVarContentTypes);
         localVarHeaderParams.put("Content-Type", localVarContentType);
 
-        if (progressListener != null) {
+        if(progressListener != null) {
             apiClient.getHttpClient().networkInterceptors().add(new com.squareup.okhttp.Interceptor() {
                 @Override
                 public com.squareup.okhttp.Response intercept(com.squareup.okhttp.Interceptor.Chain chain) throws IOException {
                     com.squareup.okhttp.Response originalResponse = chain.proceed(chain.request());
-                    return originalResponse.newBuilder().body(new ProgressResponseBody(originalResponse.body(), progressListener)).build();
+                    return originalResponse.newBuilder()
+                    .body(new ProgressResponseBody(originalResponse.body(), progressListener))
+                    .build();
                 }
             });
         }
 
         String[] localVarAuthNames = new String[] { "mykey" };
-        return apiClient.buildCall(localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams,
-                localVarFormParams, localVarAuthNames, progressRequestListener);
+        return apiClient.buildCall(localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarAuthNames, progressRequestListener);
     }
 
     @SuppressWarnings("rawtypes")
-    private com.squareup.okhttp.Call searchUsingPOST5ValidateBeforeCall(AbonadoServicioCCDTO abonadoServicioCCDTO,
-            final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
-            throws ApiException {
-
+    private com.squareup.okhttp.Call searchUsingPOSTValidateBeforeCall(AbonadoServicioCCDTO abonadoServicioCCDTO, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
+        
         // verify the required parameter 'abonadoServicioCCDTO' is set
         if (abonadoServicioCCDTO == null) {
-            throw new ApiException("Missing the required parameter 'abonadoServicioCCDTO' when calling searchUsingPOST5(Async)");
+            throw new ApiException("Missing the required parameter 'abonadoServicioCCDTO' when calling searchUsingPOST(Async)");
         }
+        
 
-        com.squareup.okhttp.Call call = searchUsingPOST5Call(abonadoServicioCCDTO, progressListener, progressRequestListener);
+        com.squareup.okhttp.Call call = searchUsingPOSTCall(abonadoServicioCCDTO, progressListener, progressRequestListener);
         return call;
 
     }
@@ -1524,46 +1360,37 @@ public class ControllerCcAbonadoServicioApi {
     /**
      * search
      * 
-     * @param abonadoServicioCCDTO
-     *            AbonadoServicioCCDTO (required)
+     * @param abonadoServicioCCDTO AbonadoServicioCCDTO (required)
      * @return List&lt;AbonadoServicioCCDTO&gt;
-     * @throws ApiException
-     *             If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      */
-    public List<AbonadoServicioCCDTO> searchUsingPOST5(AbonadoServicioCCDTO abonadoServicioCCDTO) throws ApiException {
-        ApiResponse<List<AbonadoServicioCCDTO>> resp = searchUsingPOST5WithHttpInfo(abonadoServicioCCDTO);
+    public List<AbonadoServicioCCDTO> searchUsingPOST(AbonadoServicioCCDTO abonadoServicioCCDTO) throws ApiException {
+        ApiResponse<List<AbonadoServicioCCDTO>> resp = searchUsingPOSTWithHttpInfo(abonadoServicioCCDTO);
         return resp.getData();
     }
 
     /**
      * search
      * 
-     * @param abonadoServicioCCDTO
-     *            AbonadoServicioCCDTO (required)
+     * @param abonadoServicioCCDTO AbonadoServicioCCDTO (required)
      * @return ApiResponse&lt;List&lt;AbonadoServicioCCDTO&gt;&gt;
-     * @throws ApiException
-     *             If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      */
-    public ApiResponse<List<AbonadoServicioCCDTO>> searchUsingPOST5WithHttpInfo(AbonadoServicioCCDTO abonadoServicioCCDTO) throws ApiException {
-        com.squareup.okhttp.Call call = searchUsingPOST5ValidateBeforeCall(abonadoServicioCCDTO, null, null);
-        Type localVarReturnType = new TypeToken<List<AbonadoServicioCCDTO>>() {
-        }.getType();
+    public ApiResponse<List<AbonadoServicioCCDTO>> searchUsingPOSTWithHttpInfo(AbonadoServicioCCDTO abonadoServicioCCDTO) throws ApiException {
+        com.squareup.okhttp.Call call = searchUsingPOSTValidateBeforeCall(abonadoServicioCCDTO, null, null);
+        Type localVarReturnType = new TypeToken<List<AbonadoServicioCCDTO>>(){}.getType();
         return apiClient.execute(call, localVarReturnType);
     }
 
     /**
      * search (asynchronously)
      * 
-     * @param abonadoServicioCCDTO
-     *            AbonadoServicioCCDTO (required)
-     * @param callback
-     *            The callback to be executed when the API call finishes
+     * @param abonadoServicioCCDTO AbonadoServicioCCDTO (required)
+     * @param callback The callback to be executed when the API call finishes
      * @return The request call
-     * @throws ApiException
-     *             If fail to process the API call, e.g. serializing the request body object
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      */
-    public com.squareup.okhttp.Call searchUsingPOST5Async(AbonadoServicioCCDTO abonadoServicioCCDTO,
-            final ApiCallback<List<AbonadoServicioCCDTO>> callback) throws ApiException {
+    public com.squareup.okhttp.Call searchUsingPOSTAsync(AbonadoServicioCCDTO abonadoServicioCCDTO, final ApiCallback<List<AbonadoServicioCCDTO>> callback) throws ApiException {
 
         ProgressResponseBody.ProgressListener progressListener = null;
         ProgressRequestBody.ProgressRequestListener progressRequestListener = null;
@@ -1584,9 +1411,8 @@ public class ControllerCcAbonadoServicioApi {
             };
         }
 
-        com.squareup.okhttp.Call call = searchUsingPOST5ValidateBeforeCall(abonadoServicioCCDTO, progressListener, progressRequestListener);
-        Type localVarReturnType = new TypeToken<List<AbonadoServicioCCDTO>>() {
-        }.getType();
+        com.squareup.okhttp.Call call = searchUsingPOSTValidateBeforeCall(abonadoServicioCCDTO, progressListener, progressRequestListener);
+        Type localVarReturnType = new TypeToken<List<AbonadoServicioCCDTO>>(){}.getType();
         apiClient.executeAsync(call, localVarReturnType, callback);
         return call;
     }

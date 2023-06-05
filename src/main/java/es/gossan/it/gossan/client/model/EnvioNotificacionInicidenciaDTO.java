@@ -1,5 +1,5 @@
 /*
- * API Incidencias
+ * API Sistema
  * ----
  *
  * OpenAPI spec version: © Gossan Information Technologies SL
@@ -27,7 +27,7 @@ import java.io.IOException;
 /**
  * EnvioNotificacionInicidenciaDTO
  */
-@javax.annotation.Generated(value = "es.gossan.it.gossan.codegen.languages.JavaClientCodegen", date = "2023-06-02T11:17:42.088Z")
+@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T14:05:46.770Z")
 public class EnvioNotificacionInicidenciaDTO {
   @SerializedName("active")
   private Boolean active = null;

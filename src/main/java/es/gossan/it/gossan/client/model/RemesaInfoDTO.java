@@ -31,7 +31,7 @@ import java.util.Map;
 /**
  * RemesaInfoDTO
  */
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-02T10:53:23.192Z")
+@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T12:36:16.380Z")
 public class RemesaInfoDTO {
   @SerializedName("ficherosPendientes")
   private List<String> ficherosPendientes = null;

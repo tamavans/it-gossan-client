@@ -1,5 +1,5 @@
 /*
- * API General
+ * API Sistemas provision
  * ----
  *
  * OpenAPI spec version: © Gossan Information Technologies SL
@@ -28,7 +28,7 @@ import java.io.IOException;
 /**
  * FelixPRDTO
  */
-@javax.annotation.Generated(value = "es.gossan.it.gossan.codegen.languages.JavaClientCodegen", date = "2023-06-02T11:15:41.945Z")
+@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T14:07:54.383Z")
 public class FelixPRDTO {
   @SerializedName("compartido")
   private Integer compartido = null;

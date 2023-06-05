@@ -1,5 +1,5 @@
 /*
- * API Cliente
+ * API Llamadas
  * ----
  *
  * OpenAPI spec version: © Gossan Information Technologies SL
@@ -10,812 +10,799 @@
  * Do not edit the class manually.
  */
 
+
 package es.gossan.it.gossan.client.model;
 
+import java.util.Objects;
+import java.util.Arrays;
+import com.google.gson.TypeAdapter;
+import com.google.gson.annotations.JsonAdapter;
+import com.google.gson.annotations.SerializedName;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonWriter;
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import es.gossan.it.gossan.client.model.AbonadosCCDTO;
+import es.gossan.it.gossan.client.model.CargosBIDTO;
+import es.gossan.it.gossan.client.model.IVArticulosCCDTO;
+import es.gossan.it.gossan.client.model.IVStocksAtributosCCDTO;
+import es.gossan.it.gossan.client.model.ItemDTOstring;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
-
 import org.threeten.bp.OffsetDateTime;
-
-import com.google.gson.annotations.SerializedName;
-
-import io.swagger.annotations.ApiModelProperty;
 
 /**
  * AbonadoArticuloCCDTO
  */
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-02T09:51:06.119Z")
+@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T14:09:51.882Z")
 public class AbonadoArticuloCCDTO {
-    @SerializedName("abonado")
-    private AbonadosCCDTO abonado = null;
+  @SerializedName("abonado")
+  private AbonadosCCDTO abonado = null;
 
-    @SerializedName("articulo")
-    private IVArticulosCCDTO articulo = null;
+  @SerializedName("articulo")
+  private IVArticulosCCDTO articulo = null;
 
-    @SerializedName("articuloIdentificaAbonado")
-    private Boolean articuloIdentificaAbonado = null;
+  @SerializedName("articuloIdentificaAbonado")
+  private Boolean articuloIdentificaAbonado = null;
 
-    @SerializedName("articulosAFiltrar")
-    private List<Long> articulosAFiltrar = null;
+  @SerializedName("articulosAFiltrar")
+  private List<Long> articulosAFiltrar = null;
 
-    @SerializedName("baja")
-    private Boolean baja = null;
+  @SerializedName("baja")
+  private Boolean baja = null;
 
-    @SerializedName("boolPermiteTimeOut")
-    private Integer boolPermiteTimeOut = null;
+  @SerializedName("boolPermiteTimeOut")
+  private Integer boolPermiteTimeOut = null;
 
-    @SerializedName("cargosExtra")
-    private CargosBIDTO cargosExtra = null;
+  @SerializedName("cargosExtra")
+  private CargosBIDTO cargosExtra = null;
 
-    @SerializedName("codAlmacen")
-    private Long codAlmacen = null;
+  @SerializedName("codAlmacen")
+  private Long codAlmacen = null;
 
-    @SerializedName("codUltimaAlarma")
-    private Long codUltimaAlarma = null;
+  @SerializedName("codUltimaAlarma")
+  private Long codUltimaAlarma = null;
 
-    @SerializedName("description")
-    private String description = null;
+  @SerializedName("description")
+  private String description = null;
 
-    @SerializedName("deshabilitado")
-    private Boolean deshabilitado = null;
+  @SerializedName("deshabilitado")
+  private Boolean deshabilitado = null;
 
-    @SerializedName("enstock")
-    private Boolean enstock = null;
+  @SerializedName("enstock")
+  private Boolean enstock = null;
 
-    @SerializedName("equipo")
-    private IVStocksAtributosCCDTO equipo = null;
+  @SerializedName("equipo")
+  private IVStocksAtributosCCDTO equipo = null;
 
-    @SerializedName("erasable")
-    private Boolean erasable = null;
+  @SerializedName("erasable")
+  private Boolean erasable = null;
 
-    @SerializedName("fecDesinst")
-    private OffsetDateTime fecDesinst = null;
+  @SerializedName("fecDesinst")
+  private OffsetDateTime fecDesinst = null;
 
-    @SerializedName("fecInst")
-    private OffsetDateTime fecInst = null;
+  @SerializedName("fecInst")
+  private OffsetDateTime fecInst = null;
 
-    @SerializedName("fecUltimaEjecucion")
-    private OffsetDateTime fecUltimaEjecucion = null;
+  @SerializedName("fecUltimaEjecucion")
+  private OffsetDateTime fecUltimaEjecucion = null;
 
-    @SerializedName("id")
-    private Long id = null;
+  @SerializedName("id")
+  private Long id = null;
 
-    @SerializedName("indSnmpCiclico")
-    private Integer indSnmpCiclico = null;
+  @SerializedName("indSnmpCiclico")
+  private Integer indSnmpCiclico = null;
 
-    @SerializedName("marcaDesinstalar")
-    private Boolean marcaDesinstalar = null;
+  @SerializedName("marcaDesinstalar")
+  private Boolean marcaDesinstalar = null;
 
-    @SerializedName("name")
-    private String name = null;
+  @SerializedName("name")
+  private String name = null;
 
-    @SerializedName("notCodArticulo")
-    private Long notCodArticulo = null;
+  @SerializedName("notCodArticulo")
+  private Long notCodArticulo = null;
 
-    @SerializedName("numReintentosSnmp")
-    private Long numReintentosSnmp = null;
+  @SerializedName("numReintentosSnmp")
+  private Long numReintentosSnmp = null;
 
-    @SerializedName("numSegundosCiclo")
-    private Long numSegundosCiclo = null;
+  @SerializedName("numSegundosCiclo")
+  private Long numSegundosCiclo = null;
 
-    @SerializedName("numSerie")
-    private String numSerie = null;
+  @SerializedName("numSerie")
+  private String numSerie = null;
 
-    @SerializedName("numUnidades")
-    private Double numUnidades = null;
+  @SerializedName("numUnidades")
+  private Double numUnidades = null;
 
-    @SerializedName("recuperable")
-    private Boolean recuperable = null;
+  @SerializedName("recuperable")
+  private Boolean recuperable = null;
 
-    @SerializedName("refArticulo")
-    private String refArticulo = null;
+  @SerializedName("refArticulo")
+  private String refArticulo = null;
 
-    @SerializedName("txtAgrupacionUmbrales")
-    private String txtAgrupacionUmbrales = null;
+  @SerializedName("txtAgrupacionUmbrales")
+  private String txtAgrupacionUmbrales = null;
+
+  @SerializedName("txtAlias")
+  private String txtAlias = null;
+
+  @SerializedName("valuesRefs")
+  private List<ItemDTOstring> valuesRefs = null;
 
-    @SerializedName("txtAlias")
-    private String txtAlias = null;
-
-    @SerializedName("valuesRefs")
-    private List<ItemDTOstring> valuesRefs = null;
-
-    public AbonadoArticuloCCDTO abonado(AbonadosCCDTO abonado) {
-        this.abonado = abonado;
-        return this;
-    }
-
-    /**
-     * Get abonado
-     * 
-     * @return abonado
-     **/
-    @ApiModelProperty(value = "")
-    public AbonadosCCDTO getAbonado() {
-        return abonado;
-    }
-
-    public void setAbonado(AbonadosCCDTO abonado) {
-        this.abonado = abonado;
-    }
-
-    public AbonadoArticuloCCDTO articulo(IVArticulosCCDTO articulo) {
-        this.articulo = articulo;
-        return this;
-    }
-
-    /**
-     * Get articulo
-     * 
-     * @return articulo
-     **/
-    @ApiModelProperty(value = "")
-    public IVArticulosCCDTO getArticulo() {
-        return articulo;
-    }
-
-    public void setArticulo(IVArticulosCCDTO articulo) {
-        this.articulo = articulo;
-    }
-
-    public AbonadoArticuloCCDTO articuloIdentificaAbonado(Boolean articuloIdentificaAbonado) {
-        this.articuloIdentificaAbonado = articuloIdentificaAbonado;
-        return this;
-    }
-
-    /**
-     * Get articuloIdentificaAbonado
-     * 
-     * @return articuloIdentificaAbonado
-     **/
-    @ApiModelProperty(value = "")
-    public Boolean isArticuloIdentificaAbonado() {
-        return articuloIdentificaAbonado;
-    }
-
-    public void setArticuloIdentificaAbonado(Boolean articuloIdentificaAbonado) {
-        this.articuloIdentificaAbonado = articuloIdentificaAbonado;
-    }
-
-    public AbonadoArticuloCCDTO articulosAFiltrar(List<Long> articulosAFiltrar) {
-        this.articulosAFiltrar = articulosAFiltrar;
-        return this;
-    }
-
-    public AbonadoArticuloCCDTO addArticulosAFiltrarItem(Long articulosAFiltrarItem) {
-        if (this.articulosAFiltrar == null) {
-            this.articulosAFiltrar = new ArrayList<Long>();
-        }
-        this.articulosAFiltrar.add(articulosAFiltrarItem);
-        return this;
-    }
-
-    /**
-     * Get articulosAFiltrar
-     * 
-     * @return articulosAFiltrar
-     **/
-    @ApiModelProperty(value = "")
-    public List<Long> getArticulosAFiltrar() {
-        return articulosAFiltrar;
-    }
-
-    public void setArticulosAFiltrar(List<Long> articulosAFiltrar) {
-        this.articulosAFiltrar = articulosAFiltrar;
-    }
-
-    public AbonadoArticuloCCDTO baja(Boolean baja) {
-        this.baja = baja;
-        return this;
-    }
-
-    /**
-     * Get baja
-     * 
-     * @return baja
-     **/
-    @ApiModelProperty(value = "")
-    public Boolean isBaja() {
-        return baja;
-    }
-
-    public void setBaja(Boolean baja) {
-        this.baja = baja;
-    }
-
-    public AbonadoArticuloCCDTO boolPermiteTimeOut(Integer boolPermiteTimeOut) {
-        this.boolPermiteTimeOut = boolPermiteTimeOut;
-        return this;
-    }
-
-    /**
-     * Get boolPermiteTimeOut
-     * 
-     * @return boolPermiteTimeOut
-     **/
-    @ApiModelProperty(value = "")
-    public Integer getBoolPermiteTimeOut() {
-        return boolPermiteTimeOut;
-    }
-
-    public void setBoolPermiteTimeOut(Integer boolPermiteTimeOut) {
-        this.boolPermiteTimeOut = boolPermiteTimeOut;
-    }
-
-    public AbonadoArticuloCCDTO cargosExtra(CargosBIDTO cargosExtra) {
-        this.cargosExtra = cargosExtra;
-        return this;
-    }
-
-    /**
-     * Get cargosExtra
-     * 
-     * @return cargosExtra
-     **/
-    @ApiModelProperty(value = "")
-    public CargosBIDTO getCargosExtra() {
-        return cargosExtra;
-    }
-
-    public void setCargosExtra(CargosBIDTO cargosExtra) {
-        this.cargosExtra = cargosExtra;
-    }
-
-    public AbonadoArticuloCCDTO codAlmacen(Long codAlmacen) {
-        this.codAlmacen = codAlmacen;
-        return this;
-    }
-
-    /**
-     * Get codAlmacen
-     * 
-     * @return codAlmacen
-     **/
-    @ApiModelProperty(value = "")
-    public Long getCodAlmacen() {
-        return codAlmacen;
-    }
-
-    public void setCodAlmacen(Long codAlmacen) {
-        this.codAlmacen = codAlmacen;
-    }
-
-    public AbonadoArticuloCCDTO codUltimaAlarma(Long codUltimaAlarma) {
-        this.codUltimaAlarma = codUltimaAlarma;
-        return this;
-    }
-
-    /**
-     * Get codUltimaAlarma
-     * 
-     * @return codUltimaAlarma
-     **/
-    @ApiModelProperty(value = "")
-    public Long getCodUltimaAlarma() {
-        return codUltimaAlarma;
-    }
-
-    public void setCodUltimaAlarma(Long codUltimaAlarma) {
-        this.codUltimaAlarma = codUltimaAlarma;
-    }
-
-    public AbonadoArticuloCCDTO description(String description) {
-        this.description = description;
-        return this;
-    }
-
-    /**
-     * Get description
-     * 
-     * @return description
-     **/
-    @ApiModelProperty(value = "")
-    public String getDescription() {
-        return description;
-    }
-
-    public void setDescription(String description) {
-        this.description = description;
-    }
-
-    public AbonadoArticuloCCDTO deshabilitado(Boolean deshabilitado) {
-        this.deshabilitado = deshabilitado;
-        return this;
-    }
-
-    /**
-     * Get deshabilitado
-     * 
-     * @return deshabilitado
-     **/
-    @ApiModelProperty(value = "")
-    public Boolean isDeshabilitado() {
-        return deshabilitado;
-    }
-
-    public void setDeshabilitado(Boolean deshabilitado) {
-        this.deshabilitado = deshabilitado;
-    }
-
-    public AbonadoArticuloCCDTO enstock(Boolean enstock) {
-        this.enstock = enstock;
-        return this;
-    }
-
-    /**
-     * Get enstock
-     * 
-     * @return enstock
-     **/
-    @ApiModelProperty(value = "")
-    public Boolean isEnstock() {
-        return enstock;
-    }
-
-    public void setEnstock(Boolean enstock) {
-        this.enstock = enstock;
-    }
-
-    public AbonadoArticuloCCDTO equipo(IVStocksAtributosCCDTO equipo) {
-        this.equipo = equipo;
-        return this;
-    }
-
-    /**
-     * Get equipo
-     * 
-     * @return equipo
-     **/
-    @ApiModelProperty(value = "")
-    public IVStocksAtributosCCDTO getEquipo() {
-        return equipo;
-    }
-
-    public void setEquipo(IVStocksAtributosCCDTO equipo) {
-        this.equipo = equipo;
-    }
-
-    public AbonadoArticuloCCDTO erasable(Boolean erasable) {
-        this.erasable = erasable;
-        return this;
-    }
-
-    /**
-     * Get erasable
-     * 
-     * @return erasable
-     **/
-    @ApiModelProperty(value = "")
-    public Boolean isErasable() {
-        return erasable;
-    }
-
-    public void setErasable(Boolean erasable) {
-        this.erasable = erasable;
-    }
-
-    public AbonadoArticuloCCDTO fecDesinst(OffsetDateTime fecDesinst) {
-        this.fecDesinst = fecDesinst;
-        return this;
-    }
-
-    /**
-     * Get fecDesinst
-     * 
-     * @return fecDesinst
-     **/
-    @ApiModelProperty(value = "")
-    public OffsetDateTime getFecDesinst() {
-        return fecDesinst;
-    }
-
-    public void setFecDesinst(OffsetDateTime fecDesinst) {
-        this.fecDesinst = fecDesinst;
-    }
-
-    public AbonadoArticuloCCDTO fecInst(OffsetDateTime fecInst) {
-        this.fecInst = fecInst;
-        return this;
-    }
-
-    /**
-     * Get fecInst
-     * 
-     * @return fecInst
-     **/
-    @ApiModelProperty(value = "")
-    public OffsetDateTime getFecInst() {
-        return fecInst;
-    }
-
-    public void setFecInst(OffsetDateTime fecInst) {
-        this.fecInst = fecInst;
-    }
-
-    public AbonadoArticuloCCDTO fecUltimaEjecucion(OffsetDateTime fecUltimaEjecucion) {
-        this.fecUltimaEjecucion = fecUltimaEjecucion;
-        return this;
-    }
-
-    /**
-     * Get fecUltimaEjecucion
-     * 
-     * @return fecUltimaEjecucion
-     **/
-    @ApiModelProperty(value = "")
-    public OffsetDateTime getFecUltimaEjecucion() {
-        return fecUltimaEjecucion;
-    }
-
-    public void setFecUltimaEjecucion(OffsetDateTime fecUltimaEjecucion) {
-        this.fecUltimaEjecucion = fecUltimaEjecucion;
-    }
-
-    public AbonadoArticuloCCDTO id(Long id) {
-        this.id = id;
-        return this;
-    }
-
-    /**
-     * Get id
-     * 
-     * @return id
-     **/
-    @ApiModelProperty(value = "")
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public AbonadoArticuloCCDTO indSnmpCiclico(Integer indSnmpCiclico) {
-        this.indSnmpCiclico = indSnmpCiclico;
-        return this;
-    }
-
-    /**
-     * Get indSnmpCiclico
-     * 
-     * @return indSnmpCiclico
-     **/
-    @ApiModelProperty(value = "")
-    public Integer getIndSnmpCiclico() {
-        return indSnmpCiclico;
-    }
-
-    public void setIndSnmpCiclico(Integer indSnmpCiclico) {
-        this.indSnmpCiclico = indSnmpCiclico;
-    }
-
-    public AbonadoArticuloCCDTO marcaDesinstalar(Boolean marcaDesinstalar) {
-        this.marcaDesinstalar = marcaDesinstalar;
-        return this;
-    }
-
-    /**
-     * Get marcaDesinstalar
-     * 
-     * @return marcaDesinstalar
-     **/
-    @ApiModelProperty(value = "")
-    public Boolean isMarcaDesinstalar() {
-        return marcaDesinstalar;
-    }
-
-    public void setMarcaDesinstalar(Boolean marcaDesinstalar) {
-        this.marcaDesinstalar = marcaDesinstalar;
-    }
-
-    public AbonadoArticuloCCDTO name(String name) {
-        this.name = name;
-        return this;
-    }
-
-    /**
-     * Get name
-     * 
-     * @return name
-     **/
-    @ApiModelProperty(value = "")
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public AbonadoArticuloCCDTO notCodArticulo(Long notCodArticulo) {
-        this.notCodArticulo = notCodArticulo;
-        return this;
-    }
-
-    /**
-     * Get notCodArticulo
-     * 
-     * @return notCodArticulo
-     **/
-    @ApiModelProperty(value = "")
-    public Long getNotCodArticulo() {
-        return notCodArticulo;
-    }
-
-    public void setNotCodArticulo(Long notCodArticulo) {
-        this.notCodArticulo = notCodArticulo;
-    }
-
-    public AbonadoArticuloCCDTO numReintentosSnmp(Long numReintentosSnmp) {
-        this.numReintentosSnmp = numReintentosSnmp;
-        return this;
-    }
-
-    /**
-     * Get numReintentosSnmp
-     * 
-     * @return numReintentosSnmp
-     **/
-    @ApiModelProperty(value = "")
-    public Long getNumReintentosSnmp() {
-        return numReintentosSnmp;
-    }
-
-    public void setNumReintentosSnmp(Long numReintentosSnmp) {
-        this.numReintentosSnmp = numReintentosSnmp;
-    }
-
-    public AbonadoArticuloCCDTO numSegundosCiclo(Long numSegundosCiclo) {
-        this.numSegundosCiclo = numSegundosCiclo;
-        return this;
-    }
-
-    /**
-     * Get numSegundosCiclo
-     * 
-     * @return numSegundosCiclo
-     **/
-    @ApiModelProperty(value = "")
-    public Long getNumSegundosCiclo() {
-        return numSegundosCiclo;
-    }
-
-    public void setNumSegundosCiclo(Long numSegundosCiclo) {
-        this.numSegundosCiclo = numSegundosCiclo;
-    }
-
-    public AbonadoArticuloCCDTO numSerie(String numSerie) {
-        this.numSerie = numSerie;
-        return this;
-    }
-
-    /**
-     * Get numSerie
-     * 
-     * @return numSerie
-     **/
-    @ApiModelProperty(value = "")
-    public String getNumSerie() {
-        return numSerie;
-    }
-
-    public void setNumSerie(String numSerie) {
-        this.numSerie = numSerie;
-    }
-
-    public AbonadoArticuloCCDTO numUnidades(Double numUnidades) {
-        this.numUnidades = numUnidades;
-        return this;
-    }
-
-    /**
-     * Get numUnidades
-     * 
-     * @return numUnidades
-     **/
-    @ApiModelProperty(value = "")
-    public Double getNumUnidades() {
-        return numUnidades;
-    }
-
-    public void setNumUnidades(Double numUnidades) {
-        this.numUnidades = numUnidades;
-    }
-
-    public AbonadoArticuloCCDTO recuperable(Boolean recuperable) {
-        this.recuperable = recuperable;
-        return this;
-    }
-
-    /**
-     * Get recuperable
-     * 
-     * @return recuperable
-     **/
-    @ApiModelProperty(value = "")
-    public Boolean isRecuperable() {
-        return recuperable;
-    }
-
-    public void setRecuperable(Boolean recuperable) {
-        this.recuperable = recuperable;
-    }
-
-    public AbonadoArticuloCCDTO refArticulo(String refArticulo) {
-        this.refArticulo = refArticulo;
-        return this;
-    }
-
-    /**
-     * Get refArticulo
-     * 
-     * @return refArticulo
-     **/
-    @ApiModelProperty(value = "")
-    public String getRefArticulo() {
-        return refArticulo;
-    }
-
-    public void setRefArticulo(String refArticulo) {
-        this.refArticulo = refArticulo;
-    }
-
-    public AbonadoArticuloCCDTO txtAgrupacionUmbrales(String txtAgrupacionUmbrales) {
-        this.txtAgrupacionUmbrales = txtAgrupacionUmbrales;
-        return this;
-    }
-
-    /**
-     * Get txtAgrupacionUmbrales
-     * 
-     * @return txtAgrupacionUmbrales
-     **/
-    @ApiModelProperty(value = "")
-    public String getTxtAgrupacionUmbrales() {
-        return txtAgrupacionUmbrales;
-    }
-
-    public void setTxtAgrupacionUmbrales(String txtAgrupacionUmbrales) {
-        this.txtAgrupacionUmbrales = txtAgrupacionUmbrales;
-    }
-
-    public AbonadoArticuloCCDTO txtAlias(String txtAlias) {
-        this.txtAlias = txtAlias;
-        return this;
-    }
-
-    /**
-     * Get txtAlias
-     * 
-     * @return txtAlias
-     **/
-    @ApiModelProperty(value = "")
-    public String getTxtAlias() {
-        return txtAlias;
-    }
-
-    public void setTxtAlias(String txtAlias) {
-        this.txtAlias = txtAlias;
-    }
-
-    public AbonadoArticuloCCDTO valuesRefs(List<ItemDTOstring> valuesRefs) {
-        this.valuesRefs = valuesRefs;
-        return this;
-    }
-
-    public AbonadoArticuloCCDTO addValuesRefsItem(ItemDTOstring valuesRefsItem) {
-        if (this.valuesRefs == null) {
-            this.valuesRefs = new ArrayList<ItemDTOstring>();
-        }
-        this.valuesRefs.add(valuesRefsItem);
-        return this;
-    }
-
-    /**
-     * Get valuesRefs
-     * 
-     * @return valuesRefs
-     **/
-    @ApiModelProperty(value = "")
-    public List<ItemDTOstring> getValuesRefs() {
-        return valuesRefs;
-    }
-
-    public void setValuesRefs(List<ItemDTOstring> valuesRefs) {
-        this.valuesRefs = valuesRefs;
-    }
-
-    @Override
-    public boolean equals(java.lang.Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-        AbonadoArticuloCCDTO abonadoArticuloCCDTO = (AbonadoArticuloCCDTO) o;
-        return Objects.equals(this.abonado, abonadoArticuloCCDTO.abonado) && Objects.equals(this.articulo, abonadoArticuloCCDTO.articulo)
-                && Objects.equals(this.articuloIdentificaAbonado, abonadoArticuloCCDTO.articuloIdentificaAbonado)
-                && Objects.equals(this.articulosAFiltrar, abonadoArticuloCCDTO.articulosAFiltrar)
-                && Objects.equals(this.baja, abonadoArticuloCCDTO.baja)
-                && Objects.equals(this.boolPermiteTimeOut, abonadoArticuloCCDTO.boolPermiteTimeOut)
-                && Objects.equals(this.cargosExtra, abonadoArticuloCCDTO.cargosExtra)
-                && Objects.equals(this.codAlmacen, abonadoArticuloCCDTO.codAlmacen)
-                && Objects.equals(this.codUltimaAlarma, abonadoArticuloCCDTO.codUltimaAlarma)
-                && Objects.equals(this.description, abonadoArticuloCCDTO.description)
-                && Objects.equals(this.deshabilitado, abonadoArticuloCCDTO.deshabilitado)
-                && Objects.equals(this.enstock, abonadoArticuloCCDTO.enstock) && Objects.equals(this.equipo, abonadoArticuloCCDTO.equipo)
-                && Objects.equals(this.erasable, abonadoArticuloCCDTO.erasable) && Objects.equals(this.fecDesinst, abonadoArticuloCCDTO.fecDesinst)
-                && Objects.equals(this.fecInst, abonadoArticuloCCDTO.fecInst)
-                && Objects.equals(this.fecUltimaEjecucion, abonadoArticuloCCDTO.fecUltimaEjecucion)
-                && Objects.equals(this.id, abonadoArticuloCCDTO.id) && Objects.equals(this.indSnmpCiclico, abonadoArticuloCCDTO.indSnmpCiclico)
-                && Objects.equals(this.marcaDesinstalar, abonadoArticuloCCDTO.marcaDesinstalar)
-                && Objects.equals(this.name, abonadoArticuloCCDTO.name) && Objects.equals(this.notCodArticulo, abonadoArticuloCCDTO.notCodArticulo)
-                && Objects.equals(this.numReintentosSnmp, abonadoArticuloCCDTO.numReintentosSnmp)
-                && Objects.equals(this.numSegundosCiclo, abonadoArticuloCCDTO.numSegundosCiclo)
-                && Objects.equals(this.numSerie, abonadoArticuloCCDTO.numSerie) && Objects.equals(this.numUnidades, abonadoArticuloCCDTO.numUnidades)
-                && Objects.equals(this.recuperable, abonadoArticuloCCDTO.recuperable)
-                && Objects.equals(this.refArticulo, abonadoArticuloCCDTO.refArticulo)
-                && Objects.equals(this.txtAgrupacionUmbrales, abonadoArticuloCCDTO.txtAgrupacionUmbrales)
-                && Objects.equals(this.txtAlias, abonadoArticuloCCDTO.txtAlias) && Objects.equals(this.valuesRefs, abonadoArticuloCCDTO.valuesRefs);
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(abonado, articulo, articuloIdentificaAbonado, articulosAFiltrar, baja, boolPermiteTimeOut, cargosExtra, codAlmacen,
-                codUltimaAlarma, description, deshabilitado, enstock, equipo, erasable, fecDesinst, fecInst, fecUltimaEjecucion, id, indSnmpCiclico,
-                marcaDesinstalar, name, notCodArticulo, numReintentosSnmp, numSegundosCiclo, numSerie, numUnidades, recuperable, refArticulo,
-                txtAgrupacionUmbrales, txtAlias, valuesRefs);
-    }
-
-    @Override
-    public String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append("class AbonadoArticuloCCDTO {\n");
-
-        sb.append("    abonado: ").append(toIndentedString(abonado)).append("\n");
-        sb.append("    articulo: ").append(toIndentedString(articulo)).append("\n");
-        sb.append("    articuloIdentificaAbonado: ").append(toIndentedString(articuloIdentificaAbonado)).append("\n");
-        sb.append("    articulosAFiltrar: ").append(toIndentedString(articulosAFiltrar)).append("\n");
-        sb.append("    baja: ").append(toIndentedString(baja)).append("\n");
-        sb.append("    boolPermiteTimeOut: ").append(toIndentedString(boolPermiteTimeOut)).append("\n");
-        sb.append("    cargosExtra: ").append(toIndentedString(cargosExtra)).append("\n");
-        sb.append("    codAlmacen: ").append(toIndentedString(codAlmacen)).append("\n");
-        sb.append("    codUltimaAlarma: ").append(toIndentedString(codUltimaAlarma)).append("\n");
-        sb.append("    description: ").append(toIndentedString(description)).append("\n");
-        sb.append("    deshabilitado: ").append(toIndentedString(deshabilitado)).append("\n");
-        sb.append("    enstock: ").append(toIndentedString(enstock)).append("\n");
-        sb.append("    equipo: ").append(toIndentedString(equipo)).append("\n");
-        sb.append("    erasable: ").append(toIndentedString(erasable)).append("\n");
-        sb.append("    fecDesinst: ").append(toIndentedString(fecDesinst)).append("\n");
-        sb.append("    fecInst: ").append(toIndentedString(fecInst)).append("\n");
-        sb.append("    fecUltimaEjecucion: ").append(toIndentedString(fecUltimaEjecucion)).append("\n");
-        sb.append("    id: ").append(toIndentedString(id)).append("\n");
-        sb.append("    indSnmpCiclico: ").append(toIndentedString(indSnmpCiclico)).append("\n");
-        sb.append("    marcaDesinstalar: ").append(toIndentedString(marcaDesinstalar)).append("\n");
-        sb.append("    name: ").append(toIndentedString(name)).append("\n");
-        sb.append("    notCodArticulo: ").append(toIndentedString(notCodArticulo)).append("\n");
-        sb.append("    numReintentosSnmp: ").append(toIndentedString(numReintentosSnmp)).append("\n");
-        sb.append("    numSegundosCiclo: ").append(toIndentedString(numSegundosCiclo)).append("\n");
-        sb.append("    numSerie: ").append(toIndentedString(numSerie)).append("\n");
-        sb.append("    numUnidades: ").append(toIndentedString(numUnidades)).append("\n");
-        sb.append("    recuperable: ").append(toIndentedString(recuperable)).append("\n");
-        sb.append("    refArticulo: ").append(toIndentedString(refArticulo)).append("\n");
-        sb.append("    txtAgrupacionUmbrales: ").append(toIndentedString(txtAgrupacionUmbrales)).append("\n");
-        sb.append("    txtAlias: ").append(toIndentedString(txtAlias)).append("\n");
-        sb.append("    valuesRefs: ").append(toIndentedString(valuesRefs)).append("\n");
-        sb.append("}");
-        return sb.toString();
-    }
-
-    /**
-     * Convert the given object to string with each line indented by 4 spaces (except the first line).
-     */
-    private String toIndentedString(java.lang.Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
-    }
+  public AbonadoArticuloCCDTO abonado(AbonadosCCDTO abonado) {
+    this.abonado = abonado;
+    return this;
+  }
+
+   /**
+   * Get abonado
+   * @return abonado
+  **/
+  @ApiModelProperty(value = "")
+  public AbonadosCCDTO getAbonado() {
+    return abonado;
+  }
+
+  public void setAbonado(AbonadosCCDTO abonado) {
+    this.abonado = abonado;
+  }
+
+  public AbonadoArticuloCCDTO articulo(IVArticulosCCDTO articulo) {
+    this.articulo = articulo;
+    return this;
+  }
+
+   /**
+   * Get articulo
+   * @return articulo
+  **/
+  @ApiModelProperty(value = "")
+  public IVArticulosCCDTO getArticulo() {
+    return articulo;
+  }
+
+  public void setArticulo(IVArticulosCCDTO articulo) {
+    this.articulo = articulo;
+  }
+
+  public AbonadoArticuloCCDTO articuloIdentificaAbonado(Boolean articuloIdentificaAbonado) {
+    this.articuloIdentificaAbonado = articuloIdentificaAbonado;
+    return this;
+  }
+
+   /**
+   * Get articuloIdentificaAbonado
+   * @return articuloIdentificaAbonado
+  **/
+  @ApiModelProperty(value = "")
+  public Boolean isArticuloIdentificaAbonado() {
+    return articuloIdentificaAbonado;
+  }
+
+  public void setArticuloIdentificaAbonado(Boolean articuloIdentificaAbonado) {
+    this.articuloIdentificaAbonado = articuloIdentificaAbonado;
+  }
+
+  public AbonadoArticuloCCDTO articulosAFiltrar(List<Long> articulosAFiltrar) {
+    this.articulosAFiltrar = articulosAFiltrar;
+    return this;
+  }
+
+  public AbonadoArticuloCCDTO addArticulosAFiltrarItem(Long articulosAFiltrarItem) {
+    if (this.articulosAFiltrar == null) {
+      this.articulosAFiltrar = new ArrayList<Long>();
+    }
+    this.articulosAFiltrar.add(articulosAFiltrarItem);
+    return this;
+  }
+
+   /**
+   * Get articulosAFiltrar
+   * @return articulosAFiltrar
+  **/
+  @ApiModelProperty(value = "")
+  public List<Long> getArticulosAFiltrar() {
+    return articulosAFiltrar;
+  }
+
+  public void setArticulosAFiltrar(List<Long> articulosAFiltrar) {
+    this.articulosAFiltrar = articulosAFiltrar;
+  }
+
+  public AbonadoArticuloCCDTO baja(Boolean baja) {
+    this.baja = baja;
+    return this;
+  }
+
+   /**
+   * Get baja
+   * @return baja
+  **/
+  @ApiModelProperty(value = "")
+  public Boolean isBaja() {
+    return baja;
+  }
+
+  public void setBaja(Boolean baja) {
+    this.baja = baja;
+  }
+
+  public AbonadoArticuloCCDTO boolPermiteTimeOut(Integer boolPermiteTimeOut) {
+    this.boolPermiteTimeOut = boolPermiteTimeOut;
+    return this;
+  }
+
+   /**
+   * Get boolPermiteTimeOut
+   * @return boolPermiteTimeOut
+  **/
+  @ApiModelProperty(value = "")
+  public Integer getBoolPermiteTimeOut() {
+    return boolPermiteTimeOut;
+  }
+
+  public void setBoolPermiteTimeOut(Integer boolPermiteTimeOut) {
+    this.boolPermiteTimeOut = boolPermiteTimeOut;
+  }
+
+  public AbonadoArticuloCCDTO cargosExtra(CargosBIDTO cargosExtra) {
+    this.cargosExtra = cargosExtra;
+    return this;
+  }
+
+   /**
+   * Get cargosExtra
+   * @return cargosExtra
+  **/
+  @ApiModelProperty(value = "")
+  public CargosBIDTO getCargosExtra() {
+    return cargosExtra;
+  }
+
+  public void setCargosExtra(CargosBIDTO cargosExtra) {
+    this.cargosExtra = cargosExtra;
+  }
+
+  public AbonadoArticuloCCDTO codAlmacen(Long codAlmacen) {
+    this.codAlmacen = codAlmacen;
+    return this;
+  }
+
+   /**
+   * Get codAlmacen
+   * @return codAlmacen
+  **/
+  @ApiModelProperty(value = "")
+  public Long getCodAlmacen() {
+    return codAlmacen;
+  }
+
+  public void setCodAlmacen(Long codAlmacen) {
+    this.codAlmacen = codAlmacen;
+  }
+
+  public AbonadoArticuloCCDTO codUltimaAlarma(Long codUltimaAlarma) {
+    this.codUltimaAlarma = codUltimaAlarma;
+    return this;
+  }
+
+   /**
+   * Get codUltimaAlarma
+   * @return codUltimaAlarma
+  **/
+  @ApiModelProperty(value = "")
+  public Long getCodUltimaAlarma() {
+    return codUltimaAlarma;
+  }
+
+  public void setCodUltimaAlarma(Long codUltimaAlarma) {
+    this.codUltimaAlarma = codUltimaAlarma;
+  }
+
+  public AbonadoArticuloCCDTO description(String description) {
+    this.description = description;
+    return this;
+  }
+
+   /**
+   * Get description
+   * @return description
+  **/
+  @ApiModelProperty(value = "")
+  public String getDescription() {
+    return description;
+  }
+
+  public void setDescription(String description) {
+    this.description = description;
+  }
+
+  public AbonadoArticuloCCDTO deshabilitado(Boolean deshabilitado) {
+    this.deshabilitado = deshabilitado;
+    return this;
+  }
+
+   /**
+   * Get deshabilitado
+   * @return deshabilitado
+  **/
+  @ApiModelProperty(value = "")
+  public Boolean isDeshabilitado() {
+    return deshabilitado;
+  }
+
+  public void setDeshabilitado(Boolean deshabilitado) {
+    this.deshabilitado = deshabilitado;
+  }
+
+  public AbonadoArticuloCCDTO enstock(Boolean enstock) {
+    this.enstock = enstock;
+    return this;
+  }
+
+   /**
+   * Get enstock
+   * @return enstock
+  **/
+  @ApiModelProperty(value = "")
+  public Boolean isEnstock() {
+    return enstock;
+  }
+
+  public void setEnstock(Boolean enstock) {
+    this.enstock = enstock;
+  }
+
+  public AbonadoArticuloCCDTO equipo(IVStocksAtributosCCDTO equipo) {
+    this.equipo = equipo;
+    return this;
+  }
+
+   /**
+   * Get equipo
+   * @return equipo
+  **/
+  @ApiModelProperty(value = "")
+  public IVStocksAtributosCCDTO getEquipo() {
+    return equipo;
+  }
+
+  public void setEquipo(IVStocksAtributosCCDTO equipo) {
+    this.equipo = equipo;
+  }
+
+  public AbonadoArticuloCCDTO erasable(Boolean erasable) {
+    this.erasable = erasable;
+    return this;
+  }
+
+   /**
+   * Get erasable
+   * @return erasable
+  **/
+  @ApiModelProperty(value = "")
+  public Boolean isErasable() {
+    return erasable;
+  }
+
+  public void setErasable(Boolean erasable) {
+    this.erasable = erasable;
+  }
+
+  public AbonadoArticuloCCDTO fecDesinst(OffsetDateTime fecDesinst) {
+    this.fecDesinst = fecDesinst;
+    return this;
+  }
+
+   /**
+   * Get fecDesinst
+   * @return fecDesinst
+  **/
+  @ApiModelProperty(value = "")
+  public OffsetDateTime getFecDesinst() {
+    return fecDesinst;
+  }
+
+  public void setFecDesinst(OffsetDateTime fecDesinst) {
+    this.fecDesinst = fecDesinst;
+  }
+
+  public AbonadoArticuloCCDTO fecInst(OffsetDateTime fecInst) {
+    this.fecInst = fecInst;
+    return this;
+  }
+
+   /**
+   * Get fecInst
+   * @return fecInst
+  **/
+  @ApiModelProperty(value = "")
+  public OffsetDateTime getFecInst() {
+    return fecInst;
+  }
+
+  public void setFecInst(OffsetDateTime fecInst) {
+    this.fecInst = fecInst;
+  }
+
+  public AbonadoArticuloCCDTO fecUltimaEjecucion(OffsetDateTime fecUltimaEjecucion) {
+    this.fecUltimaEjecucion = fecUltimaEjecucion;
+    return this;
+  }
+
+   /**
+   * Get fecUltimaEjecucion
+   * @return fecUltimaEjecucion
+  **/
+  @ApiModelProperty(value = "")
+  public OffsetDateTime getFecUltimaEjecucion() {
+    return fecUltimaEjecucion;
+  }
+
+  public void setFecUltimaEjecucion(OffsetDateTime fecUltimaEjecucion) {
+    this.fecUltimaEjecucion = fecUltimaEjecucion;
+  }
+
+  public AbonadoArticuloCCDTO id(Long id) {
+    this.id = id;
+    return this;
+  }
+
+   /**
+   * Get id
+   * @return id
+  **/
+  @ApiModelProperty(value = "")
+  public Long getId() {
+    return id;
+  }
+
+  public void setId(Long id) {
+    this.id = id;
+  }
+
+  public AbonadoArticuloCCDTO indSnmpCiclico(Integer indSnmpCiclico) {
+    this.indSnmpCiclico = indSnmpCiclico;
+    return this;
+  }
+
+   /**
+   * Get indSnmpCiclico
+   * @return indSnmpCiclico
+  **/
+  @ApiModelProperty(value = "")
+  public Integer getIndSnmpCiclico() {
+    return indSnmpCiclico;
+  }
+
+  public void setIndSnmpCiclico(Integer indSnmpCiclico) {
+    this.indSnmpCiclico = indSnmpCiclico;
+  }
+
+  public AbonadoArticuloCCDTO marcaDesinstalar(Boolean marcaDesinstalar) {
+    this.marcaDesinstalar = marcaDesinstalar;
+    return this;
+  }
+
+   /**
+   * Get marcaDesinstalar
+   * @return marcaDesinstalar
+  **/
+  @ApiModelProperty(value = "")
+  public Boolean isMarcaDesinstalar() {
+    return marcaDesinstalar;
+  }
+
+  public void setMarcaDesinstalar(Boolean marcaDesinstalar) {
+    this.marcaDesinstalar = marcaDesinstalar;
+  }
+
+  public AbonadoArticuloCCDTO name(String name) {
+    this.name = name;
+    return this;
+  }
+
+   /**
+   * Get name
+   * @return name
+  **/
+  @ApiModelProperty(value = "")
+  public String getName() {
+    return name;
+  }
+
+  public void setName(String name) {
+    this.name = name;
+  }
+
+  public AbonadoArticuloCCDTO notCodArticulo(Long notCodArticulo) {
+    this.notCodArticulo = notCodArticulo;
+    return this;
+  }
+
+   /**
+   * Get notCodArticulo
+   * @return notCodArticulo
+  **/
+  @ApiModelProperty(value = "")
+  public Long getNotCodArticulo() {
+    return notCodArticulo;
+  }
+
+  public void setNotCodArticulo(Long notCodArticulo) {
+    this.notCodArticulo = notCodArticulo;
+  }
+
+  public AbonadoArticuloCCDTO numReintentosSnmp(Long numReintentosSnmp) {
+    this.numReintentosSnmp = numReintentosSnmp;
+    return this;
+  }
+
+   /**
+   * Get numReintentosSnmp
+   * @return numReintentosSnmp
+  **/
+  @ApiModelProperty(value = "")
+  public Long getNumReintentosSnmp() {
+    return numReintentosSnmp;
+  }
+
+  public void setNumReintentosSnmp(Long numReintentosSnmp) {
+    this.numReintentosSnmp = numReintentosSnmp;
+  }
+
+  public AbonadoArticuloCCDTO numSegundosCiclo(Long numSegundosCiclo) {
+    this.numSegundosCiclo = numSegundosCiclo;
+    return this;
+  }
+
+   /**
+   * Get numSegundosCiclo
+   * @return numSegundosCiclo
+  **/
+  @ApiModelProperty(value = "")
+  public Long getNumSegundosCiclo() {
+    return numSegundosCiclo;
+  }
+
+  public void setNumSegundosCiclo(Long numSegundosCiclo) {
+    this.numSegundosCiclo = numSegundosCiclo;
+  }
+
+  public AbonadoArticuloCCDTO numSerie(String numSerie) {
+    this.numSerie = numSerie;
+    return this;
+  }
+
+   /**
+   * Get numSerie
+   * @return numSerie
+  **/
+  @ApiModelProperty(value = "")
+  public String getNumSerie() {
+    return numSerie;
+  }
+
+  public void setNumSerie(String numSerie) {
+    this.numSerie = numSerie;
+  }
+
+  public AbonadoArticuloCCDTO numUnidades(Double numUnidades) {
+    this.numUnidades = numUnidades;
+    return this;
+  }
+
+   /**
+   * Get numUnidades
+   * @return numUnidades
+  **/
+  @ApiModelProperty(value = "")
+  public Double getNumUnidades() {
+    return numUnidades;
+  }
+
+  public void setNumUnidades(Double numUnidades) {
+    this.numUnidades = numUnidades;
+  }
+
+  public AbonadoArticuloCCDTO recuperable(Boolean recuperable) {
+    this.recuperable = recuperable;
+    return this;
+  }
+
+   /**
+   * Get recuperable
+   * @return recuperable
+  **/
+  @ApiModelProperty(value = "")
+  public Boolean isRecuperable() {
+    return recuperable;
+  }
+
+  public void setRecuperable(Boolean recuperable) {
+    this.recuperable = recuperable;
+  }
+
+  public AbonadoArticuloCCDTO refArticulo(String refArticulo) {
+    this.refArticulo = refArticulo;
+    return this;
+  }
+
+   /**
+   * Get refArticulo
+   * @return refArticulo
+  **/
+  @ApiModelProperty(value = "")
+  public String getRefArticulo() {
+    return refArticulo;
+  }
+
+  public void setRefArticulo(String refArticulo) {
+    this.refArticulo = refArticulo;
+  }
+
+  public AbonadoArticuloCCDTO txtAgrupacionUmbrales(String txtAgrupacionUmbrales) {
+    this.txtAgrupacionUmbrales = txtAgrupacionUmbrales;
+    return this;
+  }
+
+   /**
+   * Get txtAgrupacionUmbrales
+   * @return txtAgrupacionUmbrales
+  **/
+  @ApiModelProperty(value = "")
+  public String getTxtAgrupacionUmbrales() {
+    return txtAgrupacionUmbrales;
+  }
+
+  public void setTxtAgrupacionUmbrales(String txtAgrupacionUmbrales) {
+    this.txtAgrupacionUmbrales = txtAgrupacionUmbrales;
+  }
+
+  public AbonadoArticuloCCDTO txtAlias(String txtAlias) {
+    this.txtAlias = txtAlias;
+    return this;
+  }
+
+   /**
+   * Get txtAlias
+   * @return txtAlias
+  **/
+  @ApiModelProperty(value = "")
+  public String getTxtAlias() {
+    return txtAlias;
+  }
+
+  public void setTxtAlias(String txtAlias) {
+    this.txtAlias = txtAlias;
+  }
+
+  public AbonadoArticuloCCDTO valuesRefs(List<ItemDTOstring> valuesRefs) {
+    this.valuesRefs = valuesRefs;
+    return this;
+  }
+
+  public AbonadoArticuloCCDTO addValuesRefsItem(ItemDTOstring valuesRefsItem) {
+    if (this.valuesRefs == null) {
+      this.valuesRefs = new ArrayList<ItemDTOstring>();
+    }
+    this.valuesRefs.add(valuesRefsItem);
+    return this;
+  }
+
+   /**
+   * Get valuesRefs
+   * @return valuesRefs
+  **/
+  @ApiModelProperty(value = "")
+  public List<ItemDTOstring> getValuesRefs() {
+    return valuesRefs;
+  }
+
+  public void setValuesRefs(List<ItemDTOstring> valuesRefs) {
+    this.valuesRefs = valuesRefs;
+  }
+
+
+  @Override
+  public boolean equals(java.lang.Object o) {
+    if (this == o) {
+      return true;
+    }
+    if (o == null || getClass() != o.getClass()) {
+      return false;
+    }
+    AbonadoArticuloCCDTO abonadoArticuloCCDTO = (AbonadoArticuloCCDTO) o;
+    return Objects.equals(this.abonado, abonadoArticuloCCDTO.abonado) &&
+        Objects.equals(this.articulo, abonadoArticuloCCDTO.articulo) &&
+        Objects.equals(this.articuloIdentificaAbonado, abonadoArticuloCCDTO.articuloIdentificaAbonado) &&
+        Objects.equals(this.articulosAFiltrar, abonadoArticuloCCDTO.articulosAFiltrar) &&
+        Objects.equals(this.baja, abonadoArticuloCCDTO.baja) &&
+        Objects.equals(this.boolPermiteTimeOut, abonadoArticuloCCDTO.boolPermiteTimeOut) &&
+        Objects.equals(this.cargosExtra, abonadoArticuloCCDTO.cargosExtra) &&
+        Objects.equals(this.codAlmacen, abonadoArticuloCCDTO.codAlmacen) &&
+        Objects.equals(this.codUltimaAlarma, abonadoArticuloCCDTO.codUltimaAlarma) &&
+        Objects.equals(this.description, abonadoArticuloCCDTO.description) &&
+        Objects.equals(this.deshabilitado, abonadoArticuloCCDTO.deshabilitado) &&
+        Objects.equals(this.enstock, abonadoArticuloCCDTO.enstock) &&
+        Objects.equals(this.equipo, abonadoArticuloCCDTO.equipo) &&
+        Objects.equals(this.erasable, abonadoArticuloCCDTO.erasable) &&
+        Objects.equals(this.fecDesinst, abonadoArticuloCCDTO.fecDesinst) &&
+        Objects.equals(this.fecInst, abonadoArticuloCCDTO.fecInst) &&
+        Objects.equals(this.fecUltimaEjecucion, abonadoArticuloCCDTO.fecUltimaEjecucion) &&
+        Objects.equals(this.id, abonadoArticuloCCDTO.id) &&
+        Objects.equals(this.indSnmpCiclico, abonadoArticuloCCDTO.indSnmpCiclico) &&
+        Objects.equals(this.marcaDesinstalar, abonadoArticuloCCDTO.marcaDesinstalar) &&
+        Objects.equals(this.name, abonadoArticuloCCDTO.name) &&
+        Objects.equals(this.notCodArticulo, abonadoArticuloCCDTO.notCodArticulo) &&
+        Objects.equals(this.numReintentosSnmp, abonadoArticuloCCDTO.numReintentosSnmp) &&
+        Objects.equals(this.numSegundosCiclo, abonadoArticuloCCDTO.numSegundosCiclo) &&
+        Objects.equals(this.numSerie, abonadoArticuloCCDTO.numSerie) &&
+        Objects.equals(this.numUnidades, abonadoArticuloCCDTO.numUnidades) &&
+        Objects.equals(this.recuperable, abonadoArticuloCCDTO.recuperable) &&
+        Objects.equals(this.refArticulo, abonadoArticuloCCDTO.refArticulo) &&
+        Objects.equals(this.txtAgrupacionUmbrales, abonadoArticuloCCDTO.txtAgrupacionUmbrales) &&
+        Objects.equals(this.txtAlias, abonadoArticuloCCDTO.txtAlias) &&
+        Objects.equals(this.valuesRefs, abonadoArticuloCCDTO.valuesRefs);
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hash(abonado, articulo, articuloIdentificaAbonado, articulosAFiltrar, baja, boolPermiteTimeOut, cargosExtra, codAlmacen, codUltimaAlarma, description, deshabilitado, enstock, equipo, erasable, fecDesinst, fecInst, fecUltimaEjecucion, id, indSnmpCiclico, marcaDesinstalar, name, notCodArticulo, numReintentosSnmp, numSegundosCiclo, numSerie, numUnidades, recuperable, refArticulo, txtAgrupacionUmbrales, txtAlias, valuesRefs);
+  }
+
+
+  @Override
+  public String toString() {
+    StringBuilder sb = new StringBuilder();
+    sb.append("class AbonadoArticuloCCDTO {\n");
+    
+    sb.append("    abonado: ").append(toIndentedString(abonado)).append("\n");
+    sb.append("    articulo: ").append(toIndentedString(articulo)).append("\n");
+    sb.append("    articuloIdentificaAbonado: ").append(toIndentedString(articuloIdentificaAbonado)).append("\n");
+    sb.append("    articulosAFiltrar: ").append(toIndentedString(articulosAFiltrar)).append("\n");
+    sb.append("    baja: ").append(toIndentedString(baja)).append("\n");
+    sb.append("    boolPermiteTimeOut: ").append(toIndentedString(boolPermiteTimeOut)).append("\n");
+    sb.append("    cargosExtra: ").append(toIndentedString(cargosExtra)).append("\n");
+    sb.append("    codAlmacen: ").append(toIndentedString(codAlmacen)).append("\n");
+    sb.append("    codUltimaAlarma: ").append(toIndentedString(codUltimaAlarma)).append("\n");
+    sb.append("    description: ").append(toIndentedString(description)).append("\n");
+    sb.append("    deshabilitado: ").append(toIndentedString(deshabilitado)).append("\n");
+    sb.append("    enstock: ").append(toIndentedString(enstock)).append("\n");
+    sb.append("    equipo: ").append(toIndentedString(equipo)).append("\n");
+    sb.append("    erasable: ").append(toIndentedString(erasable)).append("\n");
+    sb.append("    fecDesinst: ").append(toIndentedString(fecDesinst)).append("\n");
+    sb.append("    fecInst: ").append(toIndentedString(fecInst)).append("\n");
+    sb.append("    fecUltimaEjecucion: ").append(toIndentedString(fecUltimaEjecucion)).append("\n");
+    sb.append("    id: ").append(toIndentedString(id)).append("\n");
+    sb.append("    indSnmpCiclico: ").append(toIndentedString(indSnmpCiclico)).append("\n");
+    sb.append("    marcaDesinstalar: ").append(toIndentedString(marcaDesinstalar)).append("\n");
+    sb.append("    name: ").append(toIndentedString(name)).append("\n");
+    sb.append("    notCodArticulo: ").append(toIndentedString(notCodArticulo)).append("\n");
+    sb.append("    numReintentosSnmp: ").append(toIndentedString(numReintentosSnmp)).append("\n");
+    sb.append("    numSegundosCiclo: ").append(toIndentedString(numSegundosCiclo)).append("\n");
+    sb.append("    numSerie: ").append(toIndentedString(numSerie)).append("\n");
+    sb.append("    numUnidades: ").append(toIndentedString(numUnidades)).append("\n");
+    sb.append("    recuperable: ").append(toIndentedString(recuperable)).append("\n");
+    sb.append("    refArticulo: ").append(toIndentedString(refArticulo)).append("\n");
+    sb.append("    txtAgrupacionUmbrales: ").append(toIndentedString(txtAgrupacionUmbrales)).append("\n");
+    sb.append("    txtAlias: ").append(toIndentedString(txtAlias)).append("\n");
+    sb.append("    valuesRefs: ").append(toIndentedString(valuesRefs)).append("\n");
+    sb.append("}");
+    return sb.toString();
+  }
+
+  /**
+   * Convert the given object to string with each line indented by 4 spaces
+   * (except the first line).
+   */
+  private String toIndentedString(java.lang.Object o) {
+    if (o == null) {
+      return "null";
+    }
+    return o.toString().replace("\n", "\n    ");
+  }
 
 }
+

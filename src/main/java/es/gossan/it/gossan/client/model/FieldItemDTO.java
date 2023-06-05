@@ -31,7 +31,7 @@ import java.util.List;
 /**
  * FieldItemDTO
  */
-@javax.annotation.Generated(value = "es.gossan.it.gossan.codegen.languages.JavaClientCodegen", date = "2023-06-02T11:15:41.945Z")
+@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T12:38:37.917Z")
 public class FieldItemDTO {
   @SerializedName("id")
   private String id = null;

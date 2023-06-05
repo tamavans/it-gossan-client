@@ -27,7 +27,7 @@ import java.io.IOException;
 /**
  * AttachementDTO
  */
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T09:06:23.567Z")
+@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T14:05:46.770Z")
 public class AttachementDTO {
   @SerializedName("data")
   private byte[] data = null;

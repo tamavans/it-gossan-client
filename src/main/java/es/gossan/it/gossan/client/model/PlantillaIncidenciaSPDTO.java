@@ -36,7 +36,7 @@ import java.util.List;
 /**
  * PlantillaIncidenciaSPDTO
  */
-@javax.annotation.Generated(value = "es.gossan.it.gossan.codegen.languages.JavaClientCodegen", date = "2023-06-02T11:17:42.088Z")
+@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T12:40:15.008Z")
 public class PlantillaIncidenciaSPDTO {
   @SerializedName("asignaciones")
   private List<PlanIncAsignacionesSPDTO> asignaciones = null;

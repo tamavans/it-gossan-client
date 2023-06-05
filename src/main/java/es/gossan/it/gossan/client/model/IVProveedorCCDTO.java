@@ -28,7 +28,7 @@ import java.io.IOException;
 /**
  * IVProveedorCCDTO
  */
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-02T09:51:06.119Z")
+@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T12:32:38.496Z")
 public class IVProveedorCCDTO {
   @SerializedName("description")
   private String description = null;

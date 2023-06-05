@@ -1,5 +1,5 @@
 /*
- * API General
+ * API Sistema
  * ----
  *
  * OpenAPI spec version: © Gossan Information Technologies SL
@@ -21,7 +21,7 @@ import java.util.Map;
 /**
  * Mapstringobject
  */
-@javax.annotation.Generated(value = "es.gossan.it.gossan.codegen.languages.JavaClientCodegen", date = "2023-06-02T11:15:41.945Z")
+@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T14:05:46.770Z")
 public class Mapstringobject extends HashMap<String, Object> {
 
   @Override

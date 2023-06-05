@@ -1,5 +1,5 @@
 /*
- * API General
+ * API Incidencias
  * ----
  *
  * OpenAPI spec version: © Gossan Information Technologies SL
@@ -19,7 +19,7 @@ import java.util.Arrays;
 /**
  * InputStream
  */
-@javax.annotation.Generated(value = "es.gossan.it.gossan.codegen.languages.JavaClientCodegen", date = "2023-06-02T11:15:41.945Z")
+@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T12:40:15.008Z")
 public class InputStream {
 
   @Override

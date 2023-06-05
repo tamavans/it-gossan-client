@@ -29,7 +29,7 @@ import java.util.List;
 /**
  * SMSDTO
  */
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T09:06:23.567Z")
+@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T14:05:46.770Z")
 public class SMSDTO {
   @SerializedName("certificado")
   private Boolean certificado = null;

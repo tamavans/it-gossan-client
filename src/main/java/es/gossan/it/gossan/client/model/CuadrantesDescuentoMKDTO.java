@@ -1,5 +1,5 @@
 /*
- * API Cliente
+ * API Llamadas
  * ----
  *
  * OpenAPI spec version: © Gossan Information Technologies SL
@@ -32,7 +32,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * CuadrantesDescuentoMKDTO
  */
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-02T09:51:06.119Z")
+@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T14:09:51.882Z")
 public class CuadrantesDescuentoMKDTO {
   @SerializedName("codAgrupacion")
   private Long codAgrupacion = null;

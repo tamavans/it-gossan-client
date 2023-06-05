@@ -29,7 +29,7 @@ import java.util.List;
 /**
  * AbonadoPaqueteRelacionados
  */
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-02T09:51:06.119Z")
+@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T12:32:38.496Z")
 public class AbonadoPaqueteRelacionados {
   @SerializedName("codAbonado")
   private Long codAbonado = null;

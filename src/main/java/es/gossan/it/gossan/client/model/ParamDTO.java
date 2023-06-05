@@ -27,7 +27,7 @@ import java.io.IOException;
 /**
  * ParamDTO
  */
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-02T10:53:23.192Z")
+@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T12:36:16.380Z")
 public class ParamDTO {
   @SerializedName("key")
   private String key = null;

@@ -34,7 +34,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * IVOrdenListaCCDTO
  */
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-02T09:51:06.119Z")
+@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T12:32:38.496Z")
 public class IVOrdenListaCCDTO {
   @SerializedName("articulo")
   private IVArticulosCCDTO articulo = null;
