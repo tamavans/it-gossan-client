@@ -21,6 +21,7 @@ public class Configuration {
         defaultApiClient.getAuthentications().put("mykey", new ApiKeyAuth(ApiKeyAuthLocationEnum.HEADER, "Authorization"));
         defaultApiClient.setVerifyingSsl(false);
         defaultApiClient.setDebugging(true);
+        defaultApiClient.setJSON(new JSON());
         return defaultApiClient;
     }
 
