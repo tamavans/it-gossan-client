@@ -29,7 +29,7 @@ import java.io.IOException;
 /**
  * PaqueteCategoriaClienteMKDTO
  */
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T12:42:10.042Z")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T12:42:10.042Z")
 public class PaqueteCategoriaClienteMKDTO {
   @SerializedName("catCliente")
   private CATClienteDTO catCliente = null;

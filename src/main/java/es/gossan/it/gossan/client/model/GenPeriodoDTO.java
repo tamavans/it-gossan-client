@@ -29,7 +29,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * GenPeriodoDTO
  */
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T12:36:16.380Z")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T12:36:16.380Z")
 public class GenPeriodoDTO {
   @SerializedName("ciclo")
   private CiclosBIDTO ciclo = null;

@@ -27,7 +27,7 @@ import java.io.IOException;
 /**
  * ServicioPTVFijoPRDTO
  */
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T14:07:54.383Z")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T14:07:54.383Z")
 public class ServicioPTVFijoPRDTO {
   @SerializedName("codServicio")
   private Long codServicio = null;

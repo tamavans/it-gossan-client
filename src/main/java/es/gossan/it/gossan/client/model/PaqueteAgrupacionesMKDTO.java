@@ -29,7 +29,7 @@ import java.io.IOException;
 /**
  * PaqueteAgrupacionesMKDTO
  */
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T14:09:51.882Z")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T14:09:51.882Z")
 public class PaqueteAgrupacionesMKDTO {
   @SerializedName("agrupacion")
   private AgrupacionesMKDTO agrupacion = null;

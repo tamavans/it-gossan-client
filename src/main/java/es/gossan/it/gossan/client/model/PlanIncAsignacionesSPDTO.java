@@ -28,7 +28,7 @@ import java.io.IOException;
 /**
  * PlanIncAsignacionesSPDTO
  */
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T12:40:15.008Z")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T12:40:15.008Z")
 public class PlanIncAsignacionesSPDTO {
   @SerializedName("asignacion")
   private AsignacionesSPDTO asignacion = null;

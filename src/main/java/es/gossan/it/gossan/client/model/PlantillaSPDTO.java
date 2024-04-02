@@ -30,7 +30,7 @@ import java.util.List;
 /**
  * PlantillaSPDTO
  */
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T12:40:15.008Z")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T12:40:15.008Z")
 public class PlantillaSPDTO {
   @SerializedName("description")
   private String description = null;

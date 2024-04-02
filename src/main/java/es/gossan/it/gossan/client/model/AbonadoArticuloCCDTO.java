@@ -35,7 +35,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * AbonadoArticuloCCDTO
  */
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T14:09:51.882Z")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T14:09:51.882Z")
 public class AbonadoArticuloCCDTO {
   @SerializedName("abonado")
   private AbonadosCCDTO abonado = null;

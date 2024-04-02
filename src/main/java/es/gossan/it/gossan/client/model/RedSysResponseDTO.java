@@ -27,7 +27,7 @@ import java.io.IOException;
 /**
  * RedSysResponseDTO
  */
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T12:36:16.380Z")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T12:36:16.380Z")
 public class RedSysResponseDTO {
   @SerializedName("params")
   private String params = null;

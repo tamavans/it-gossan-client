@@ -28,7 +28,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * ClienteBloqueoCCDTO
  */
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T12:32:38.496Z")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T12:32:38.496Z")
 public class ClienteBloqueoCCDTO {
   @SerializedName("codCliente")
   private Long codCliente = null;

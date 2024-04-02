@@ -29,7 +29,7 @@ import java.util.List;
 /**
  * GosLuceneQueryDTO
  */
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T14:05:46.770Z")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T14:05:46.770Z")
 public class GosLuceneQueryDTO {
   @SerializedName("activeFuzzySearch")
   private Boolean activeFuzzySearch = null;

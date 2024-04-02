@@ -27,7 +27,7 @@ import java.io.IOException;
 /**
  * PaqueteGRPImpresionMKDTO
  */
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T12:42:10.042Z")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T12:42:10.042Z")
 public class PaqueteGRPImpresionMKDTO {
   @SerializedName("codGRPImpresion")
   private Long codGRPImpresion = null;

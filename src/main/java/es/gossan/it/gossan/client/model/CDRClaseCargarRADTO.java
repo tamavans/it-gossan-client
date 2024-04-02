@@ -29,7 +29,7 @@ import java.io.IOException;
 /**
  * CDRClaseCargarRADTO
  */
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T14:09:51.882Z")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T14:09:51.882Z")
 public class CDRClaseCargarRADTO {
   @SerializedName("borrarDatosPeriodo")
   private Boolean borrarDatosPeriodo = null;

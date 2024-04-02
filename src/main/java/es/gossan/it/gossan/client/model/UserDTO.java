@@ -35,7 +35,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * UserDTO
  */
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-02T09:03:09.154Z")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-02T09:03:09.154Z")
 public class UserDTO {
   @SerializedName("accountNonExpired")
   private Boolean accountNonExpired = null;

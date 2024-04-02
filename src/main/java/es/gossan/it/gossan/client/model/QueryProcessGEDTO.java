@@ -27,7 +27,7 @@ import java.io.IOException;
 /**
  * QueryProcessGEDTO
  */
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T12:38:37.917Z")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T12:38:37.917Z")
 public class QueryProcessGEDTO {
   @SerializedName("description")
   private String description = null;

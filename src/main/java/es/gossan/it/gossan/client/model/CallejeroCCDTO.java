@@ -27,7 +27,7 @@ import java.io.IOException;
 /**
  * CallejeroCCDTO
  */
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T14:09:51.882Z")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T14:09:51.882Z")
 public class CallejeroCCDTO {
   @SerializedName("codCallejero")
   private String codCallejero = null;

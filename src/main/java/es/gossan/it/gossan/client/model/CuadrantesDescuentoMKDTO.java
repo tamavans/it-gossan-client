@@ -32,7 +32,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * CuadrantesDescuentoMKDTO
  */
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T14:09:51.882Z")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T14:09:51.882Z")
 public class CuadrantesDescuentoMKDTO {
   @SerializedName("codAgrupacion")
   private Long codAgrupacion = null;

@@ -33,7 +33,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * AlarmasRADTO
  */
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T14:09:51.882Z")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T14:09:51.882Z")
 public class AlarmasRADTO {
   @SerializedName("alarmasSeleccionadas")
   private List<AlarmasRADTO> alarmasSeleccionadas = null;

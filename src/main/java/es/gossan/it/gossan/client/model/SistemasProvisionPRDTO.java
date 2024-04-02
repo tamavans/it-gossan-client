@@ -27,7 +27,7 @@ import java.io.IOException;
 /**
  * SistemasProvisionPRDTO
  */
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T14:07:54.383Z")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T14:07:54.383Z")
 public class SistemasProvisionPRDTO {
   @SerializedName("description")
   private String description = null;

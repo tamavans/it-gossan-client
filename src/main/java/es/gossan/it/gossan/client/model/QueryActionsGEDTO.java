@@ -29,7 +29,7 @@ import java.io.IOException;
 /**
  * QueryActionsGEDTO
  */
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T12:38:37.917Z")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T12:38:37.917Z")
 public class QueryActionsGEDTO {
   @SerializedName("action")
   private ActionGEDTO action = null;

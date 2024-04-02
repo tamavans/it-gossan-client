@@ -27,7 +27,7 @@ import java.io.IOException;
 /**
  * IVAlmacenCCDTO
  */
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T14:09:51.882Z")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T14:09:51.882Z")
 public class IVAlmacenCCDTO {
   @SerializedName("codArticulo")
   private Long codArticulo = null;

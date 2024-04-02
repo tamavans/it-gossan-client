@@ -29,7 +29,7 @@ import java.io.IOException;
 /**
  * FacturaInmediataBIDTO
  */
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T12:36:16.380Z")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T12:36:16.380Z")
 public class FacturaInmediataBIDTO {
   @SerializedName("cliente")
   private ClientesBIDTO cliente = null;

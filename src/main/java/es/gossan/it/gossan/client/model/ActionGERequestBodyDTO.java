@@ -30,7 +30,7 @@ import java.util.List;
 /**
  * ActionGERequestBodyDTO
  */
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T12:36:16.380Z")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T12:36:16.380Z")
 public class ActionGERequestBodyDTO {
   @SerializedName("data")
   private List<Mapstringstring> data = null;

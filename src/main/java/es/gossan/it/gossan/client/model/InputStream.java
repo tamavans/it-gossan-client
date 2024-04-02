@@ -19,7 +19,7 @@ import java.util.Arrays;
 /**
  * InputStream
  */
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T12:40:15.008Z")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T12:40:15.008Z")
 public class InputStream {
 
   @Override

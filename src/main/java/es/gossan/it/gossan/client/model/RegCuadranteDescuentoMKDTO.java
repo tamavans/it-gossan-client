@@ -28,7 +28,7 @@ import java.io.IOException;
 /**
  * RegCuadranteDescuentoMKDTO
  */
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T14:09:51.882Z")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T14:09:51.882Z")
 public class RegCuadranteDescuentoMKDTO {
   @SerializedName("codLinea")
   private Long codLinea = null;

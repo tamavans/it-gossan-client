@@ -27,7 +27,7 @@ import java.io.IOException;
 /**
  * CATClienteDTO
  */
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T14:09:51.882Z")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T14:09:51.882Z")
 public class CATClienteDTO {
   @SerializedName("codCliente")
   private Long codCliente = null;

@@ -27,7 +27,7 @@ import java.io.IOException;
 /**
  * ServicioOpencablePRDTO
  */
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T14:07:54.383Z")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T14:07:54.383Z")
 public class ServicioOpencablePRDTO {
   @SerializedName("codServicio")
   private Long codServicio = null;

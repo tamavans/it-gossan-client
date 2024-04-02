@@ -30,7 +30,7 @@ import java.io.IOException;
 /**
  * RangoComisionesMKDTO
  */
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T12:42:10.042Z")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2023-06-05T12:42:10.042Z")
 public class RangoComisionesMKDTO {
   @SerializedName("description")
   private String description = null;
