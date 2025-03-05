@@ -99,6 +99,7 @@
 							<usedDependencies>
 								<dependency>jakarta.annotation:jakarta.annotation-api</dependency> <!-- La dependencia se podría eliminar, la anotación que se está usando el los dto no es necesaria -->
 							</usedDependencies>
+							<verbose>true</verbose>
 						</configuration>
 						<executions>
 							<execution>
